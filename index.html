@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sợi chỉ đỏ — một tấm thiệp hẹn hò khâu tay</title>
+<meta name="description" content="Một tấm thiệp mời hẹn hò được khâu tay bằng sợi chỉ đỏ. Kéo đầu chỉ để mở thư nhé.">
+<meta name="theme-color" content="#FFF6EC">
+
+<!-- Open Graph: sau khi deploy, đổi og:image và og:url thành đường dẫn tuyệt đối (https://...) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Sợi chỉ đỏ">
+<meta property="og:title" content="Có một tấm thiệp khâu tay gửi riêng cho bạn">
+<meta property="og:description" content="Kéo đầu chỉ đỏ để mở thư nhé — có người đang hồi hộp chờ bạn trả lời.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Có một tấm thiệp khâu tay gửi riêng cho bạn">
+<meta name="twitter:description" content="Kéo đầu chỉ đỏ để mở thư nhé — có người đang hồi hộp chờ bạn trả lời.">
+<meta name="twitter:image" content="og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='52' r='40' fill='%23D9364F'/%3E%3Cpath d='M12 40Q50 12 90 44M10 60Q50 30 92 64M24 22Q64 50 60 92' fill='none' stroke='%23FFF6EC' stroke-width='5' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#FFF6EC; --red:#D9364F; --red-d:#B8283F; --sage:#A8BFA0; --butter:#F6D77A; --ink:#4A3438;
+  --felt:#FFFBF5;
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 26px -14px rgba(74,52,56,.45), 0 2px 5px rgba(74,52,56,.12);
+  --bounce:cubic-bezier(.34,1.7,.5,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font:500 17px/1.45 "Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow-x:hidden; -webkit-tap-highlight-color:transparent;
+  background-color:var(--cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(74,52,56,.04) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(74,52,56,.032) 0 1px, transparent 1px 4px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .2 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+p,h1,h2,ul,ol,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+.script{font-family:"Dancing Script","Baloo 2",cursive;font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+
+/* ---------- khung trang & sợi chỉ ---------- */
+#card{position:relative;max-width:460px;margin:0 auto;min-height:100vh;min-height:100svh}
+#thread{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+#thread-guide{fill:none;stroke:rgba(74,52,56,.22);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.1 10}
+#thread-red{fill:none;stroke:var(--red);stroke-width:2.8;stroke-linecap:round}
+.step{
+  position:relative;z-index:1;min-height:100vh;min-height:100svh;padding:64px 22px 76px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;
+}
+.step > *{max-width:100%}
+
+/* ---------- chữ ---------- */
+.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.72}
+.big{font-size:clamp(38px,12vw,56px);line-height:1.1;color:var(--red);overflow-wrap:anywhere;padding:0 4px}
+.title2{font-size:clamp(25px,7.4vw,31px);font-weight:800;line-height:1.2}
+.soft{opacity:.82;font-size:16px;overflow-wrap:anywhere}
+.name{overflow-wrap:anywhere}
+b,strong{font-weight:800}
+
+/* hiện chữ kiểu "khâu từng mũi" thay cho fade-in */
+.sew-in{clip-path:inset(-30% 100% -30% -4%);transition:clip-path .85s steps(11,end)}
+.sew-in.in{clip-path:inset(-30% -4% -30% -4%)}
+
+/* ---------- miếng nỉ ---------- */
+.felt{position:relative;background:var(--felt);border-radius:24px;padding:24px 20px;box-shadow:var(--shadow);width:100%}
+.felt::before{content:"";position:absolute;inset:7px;border:2px dashed rgba(74,52,56,.22);border-radius:18px;pointer-events:none}
+.felt--butter{background:#FBEBB4}
+.felt--sage{background:#DCE8D6}
+
+/* ---------- nút ---------- */
+.btn{
+  appearance:none;-webkit-appearance:none;border:0;cursor:pointer;position:relative;
+  font:700 17px/1.25 "Baloo 2",system-ui,sans-serif;color:#fff;background:var(--red);
+  padding:13px 24px;border-radius:26px;min-height:50px;max-width:100%;
+  display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3em;text-decoration:none;
+  overflow-wrap:anywhere;text-align:center;
+  box-shadow:0 8px 16px -8px rgba(217,54,79,.75), inset 0 -3px 0 rgba(0,0,0,.13);
+  transition:transform .3s var(--bounce), opacity .2s;
+}
+.btn::before{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(255,246,236,.8);border-radius:22px;pointer-events:none}
+.btn:active{transform:scale(.94)}
+.btn[disabled]{opacity:.42;cursor:not-allowed;box-shadow:none}
+.btn--ghost{background:var(--felt);color:var(--ink);box-shadow:0 6px 12px -8px rgba(74,52,56,.6), inset 0 0 0 1.5px rgba(74,52,56,.1)}
+.btn--ghost::before{border-color:rgba(74,52,56,.3)}
+.btn--sm{font-size:15px;min-height:42px;padding:9px 18px}
+.btn-col{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* ---------- bạn len ---------- */
+.pal{display:inline-block;width:72px;line-height:0;flex:none}
+.yarn{display:block;width:100%;height:auto;overflow:visible;cursor:pointer}
+.yarn-shadow{fill:rgba(74,52,56,.14)}
+.yarn-all{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite alternate}
+.yarn--clumsy .yarn-all{animation-name:wobble;animation-duration:2.6s}
+.yarn .eye{transform-box:fill-box;transform-origin:center;transition:transform .07s}
+.yarn.blink .eye{transform:scaleY(.08)}
+.yarn .pupil{transition:transform .14s ease-out}
+.yarn .cheek{fill:#F28FA0;opacity:.55;transition:opacity .3s}
+.yarn--shy .cheek{opacity:.8}
+.yarn.blush .cheek{opacity:1}
+.yarn .mouth{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes breathe{to{transform:scale(1.035,.97)}}
+@keyframes wobble{0%{transform:rotate(-2.5deg)}100%{transform:rotate(3deg) scale(1.02,.98)}}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:50;
+  transform:translate(-50%,160%);visibility:hidden;transition:transform .5s var(--bounce), visibility 0s .5s;
+  background:var(--ink);color:var(--cream);font-weight:700;font-size:15px;padding:11px 20px;border-radius:18px;
+  max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);
+  border:1.5px dashed rgba(255,246,236,.5);background-clip:padding-box;pointer-events:none;
+}
+#toast.show{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+
+/* ---------- người mời ---------- */
+.brand{font-size:clamp(46px,14vw,62px);color:var(--red);line-height:1}
+.brand + p{font-weight:700}
+.pals-row{display:flex;gap:10px;align-items:flex-end;justify-content:center;margin-bottom:-22px;position:relative;z-index:2}
+form.felt{display:flex;flex-direction:column;gap:14px;text-align:left}
+label{display:block;font-weight:700;font-size:15px;position:relative}
+input,textarea,select{
+  display:block;width:100%;margin-top:5px;font:600 17px/1.35 "Baloo 2",system-ui,sans-serif;color:var(--ink);
+  background:#fff;border:2px dashed rgba(74,52,56,.28);border-radius:14px;padding:11px 13px;min-height:48px;
+  transition:border-color .2s;
+}
+textarea{resize:vertical;min-height:84px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red)}
+.count{position:absolute;right:10px;bottom:6px;font-size:12px;opacity:.55;font-weight:600}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row2 input{min-width:0;padding-left:8px;padding-right:6px}
+.planbox{background:rgba(246,215,122,.3);border-radius:14px;padding:12px 14px}
+.planbox p{font-weight:800;font-size:14px;margin-bottom:4px}
+.err{color:var(--red-d);font-weight:700;font-size:15px;min-height:0}
+.err:empty{display:none}
+.note{background:#FBEBB4;border-radius:14px;padding:10px 14px;font-weight:600;font-size:15px}
+#result{text-align:center;display:flex;flex-direction:column;gap:12px}
+#r-link{font-size:14px;text-align:center}
+
+/* danh sách lịch trình dùng chung */
+.plan li{display:flex;gap:10px;align-items:baseline;text-align:left;padding:3px 0}
+.plan .tm{flex:none;min-width:98px;font-weight:800;color:var(--red);font-size:15px;white-space:nowrap}
+.plan .lb{font-weight:700;overflow-wrap:anywhere;min-width:0}
+
+/* ---------- 1. phong bì ---------- */
+.env-wrap{position:relative;width:min(100%,330px);margin-top:-28px}
+#env{position:relative;z-index:1;display:block;width:100%;height:auto;overflow:visible;touch-action:none}
+.env-pal{position:absolute;top:11%;width:25%;z-index:0}
+.env-pal.l{left:13%}.env-pal.r{right:13%}
+#env-stitches line{stroke:var(--red);stroke-width:3.4;stroke-linecap:round;transition:opacity .16s, transform .2s}
+#env-pull{fill:none;stroke:var(--red);stroke-width:2.8;stroke-linecap:round}
+#env-handle{cursor:grab;touch-action:none}
+#env-handle:active{cursor:grabbing}
+#env-flap{fill:#EBC6AC}
+#env-flap.open{fill:#DDB397}
+.bob{animation:bob 1.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hint{font-weight:700}
+
+/* ---------- 2. thêu tên ---------- */
+#stitch{display:block;max-width:100%}
+.cue{font-size:14px;font-weight:700;opacity:.6;margin-top:18px}
+.cue i{display:block;font-style:normal;font-size:20px;animation:bob 1.6s ease-in-out infinite}
+
+/* ---------- 3. lời mời ---------- */
+.walk{position:relative;width:100%;height:96px}
+.walk svg.wt{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.walk svg.wt path{fill:none;stroke:var(--red);stroke-width:2.8;stroke-linecap:round}
+.walker{position:absolute;left:0;top:8px;will-change:transform}
+.invite-card{display:flex;flex-direction:column;gap:10px;align-items:center}
+.invite-card h2{font-size:clamp(32px,10vw,42px);color:var(--red);line-height:1.15}
+blockquote{font-family:"Dancing Script",cursive;font-size:24px;line-height:1.3;overflow-wrap:anywhere;padding:4px 8px}
+blockquote::before{content:"“"}blockquote::after{content:"”"}
+.plan-day{font-weight:800;background:var(--butter);border-radius:12px;padding:3px 14px;display:inline-block;rotate:-1.5deg}
+.invite-card .plan{width:100%;border-top:2px dashed rgba(74,52,56,.2);padding-top:10px}
+
+/* ---------- 4. thắt nơ ---------- */
+.bow-wrap{padding:14px 10px 6px}
+#bow{display:block;width:100%;height:auto;overflow:visible}
+#bow .tail,#bow .loop{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#bow .loop{fill:rgba(217,54,79,.14)}
+#bow-knot{stroke:var(--red);stroke-width:4;fill:var(--red)}
+.bead{cursor:grab;touch-action:none}
+.bead:active{cursor:grabbing}
+.bead .b{fill:var(--butter);stroke:#D9B145;stroke-width:2}
+.bead.done .b{fill:var(--sage);stroke:#86A07D}
+.bead .arrow{fill:none;stroke:rgba(74,52,56,.45);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.3s ease-in-out infinite}
+.bead.done .arrow{display:none}
+#bead-r .arrow{animation-name:nudge-r}
+@keyframes nudge{50%{transform:translateX(-5px)}}
+@keyframes nudge-r{50%{transform:translateX(5px)}}
+.bow-pals{display:flex;justify-content:space-between;padding:0 14px;margin-top:-26px;pointer-events:none}
+.bow-pals .pal{width:60px;pointer-events:auto}
+#yes-msg{font-size:clamp(30px,9vw,38px);color:var(--red);line-height:1.2}
+#wait{display:flex;flex-direction:column;gap:10px;align-items:center}
+.knit{display:flex;align-items:flex-start;justify-content:center}
+.knit .pal{width:78px;margin-top:6px}
+.knit svg.kn{width:104px;margin-left:-34px;overflow:visible}
+.kn .nd{stroke:#B98B5E;stroke-width:3.4;stroke-linecap:round;transform-box:view-box;transform-origin:60px 30px}
+.kn .nd.a{animation:knit-a .9s ease-in-out infinite alternate}
+.kn .nd.b{animation:knit-b .9s ease-in-out infinite alternate}
+@keyframes knit-a{to{transform:rotate(9deg)}}
+@keyframes knit-b{to{transform:rotate(-9deg)}}
+.kn rect{transform-box:fill-box;transform-origin:center top;animation:row-in .6s var(--bounce) both}
+@keyframes row-in{from{transform:scale(.3,0)}}
+
+/* ---------- icon thêu dùng chung ---------- */
+.ico{display:block;width:32px;height:32px;fill:none;stroke:var(--red-d);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 2.2}
+
+/* ---------- người mời: sửa từng chặng ---------- */
+.prow{display:grid;grid-template-columns:34px minmax(0,1fr) 36px;gap:6px 8px;align-items:center;padding:10px 0;border-top:2px dashed rgba(74,52,56,.16)}
+.prow:first-child{border-top:0;padding-top:2px}
+.prow input{margin:0;min-width:0}
+.ptimes{grid-column:1 / 4;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.ptimes input{flex:1;padding:6px 2px 6px 8px;min-height:42px;font-size:16px}
+.ptimes input::-webkit-calendar-picker-indicator{display:none}
+.pdel{appearance:none;border:0;width:36px;height:36px;border-radius:50%;background:#FAD9DD;color:var(--red-d);font:800 20px/1 "Baloo 2",sans-serif;cursor:pointer;transition:transform .25s var(--bounce)}
+.pdel:active{transform:scale(.85)}
+#f-add{margin-top:6px}
+
+/* ---------- hoạ tiết trang trí (cúc, cuộn chỉ, kéo, hoa nỉ…) ---------- */
+.decor{position:absolute;z-index:-1;pointer-events:none;line-height:0;rotate:var(--rot,0deg);translate:0 var(--py,0px)}
+.decor svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 50%;animation:s-sway var(--sw,4s) ease-in-out infinite alternate}
+.pop{scale:0;transition:scale .8s var(--bounce)}
+.pop.in{scale:1}
+
+/* ---------- phong bì: rung nhẹ gọi mở, hai bạn len thập thò ---------- */
+#env.closed{animation:env-wig 5s ease-in-out 2s infinite;transform-origin:50% 60%}
+@keyframes env-wig{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-2.2deg)}92%{transform:rotate(2deg)}95%{transform:rotate(-1.2deg)}}
+.env-pal{animation:peek 3.8s ease-in-out infinite}
+.env-pal.r{animation-delay:-1.8s}
+.opened .env-pal{animation:none}
+@keyframes peek{0%,100%{translate:0 0}45%,62%{translate:0 24%}}
+
+/* nét lượn dưới tên, vẽ ra sau khi thêu xong */
+.swash{width:min(70%,260px);height:auto;overflow:visible}
+.swash path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease-out}
+.done .swash path{stroke-dashoffset:0}
+
+/* ---------- lịch trình: mỗi chặng là một khung thêu ---------- */
+.multi{display:block;min-height:0;padding:0 22px}
+.plan-head{min-height:62vh;min-height:62svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 0 40px}
+.countdown{font-weight:800;background:var(--butter);border-radius:14px;padding:5px 16px;rotate:-1.5deg;box-shadow:0 6px 10px -8px rgba(74,52,56,.6)}
+.stop{position:relative;min-height:84vh;min-height:84svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:44px 0}
+.stop-no{font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.stop h3{margin:0;font-size:clamp(27px,8.4vw,36px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.hoop{position:relative;flex:none;width:min(66vw,250px);aspect-ratio:1;border-radius:50%;padding:12px;rotate:-3deg;
+  background:linear-gradient(135deg,#E6BC85,#C48E55);
+  box-shadow:0 18px 26px -14px rgba(74,52,56,.6), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -3px 0 rgba(0,0,0,.14)}
+.stop.alt .hoop{rotate:3deg}
+.hoop::before{content:"";position:absolute;top:-14px;left:50%;width:24px;height:20px;margin-left:-12px;border-radius:6px;background:linear-gradient(#DDD8D0,#A39D94);box-shadow:0 2px 3px rgba(0,0,0,.28), inset 0 -6px 0 -3px rgba(0,0,0,.2)}
+.hoop::after{content:"";position:absolute;inset:12px;border-radius:50%;box-shadow:inset 0 5px 12px rgba(74,52,56,.32);pointer-events:none}
+.scene{display:block;width:100%;height:100%;border-radius:50%}
+.stop:not(.seen) .hoop,.stop:not(.seen) .tag{opacity:0}
+.tag{position:relative;display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:19px;line-height:1.2;padding:7px 18px 7px 30px;border-radius:8px 16px 16px 8px;margin-top:-26px;z-index:2;
+  box-shadow:0 8px 12px -8px rgba(217,54,79,.9)}
+.tag::before{content:"";position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--cream);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.tag::after{content:"";position:absolute;inset:3px;border:1.4px dashed rgba(255,246,236,.7);border-radius:6px 13px 13px 6px;pointer-events:none}
+.scene .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s ease-out}
+.stop.drawn .scene .draw{stroke-dashoffset:0}
+.stop:not(.on) .scene *{animation-play-state:paused!important}
+.a-steam{opacity:0;animation:s-steam 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.a-note{opacity:0;animation:s-note 2.6s ease-out infinite;animation-delay:var(--d,0s)}
+.a-bob{animation:s-bob .56s cubic-bezier(.3,0,.4,1) infinite alternate}
+.a-bob2{animation:s-bob .56s cubic-bezier(.3,0,.4,1) -.56s infinite alternate}
+.a-hop{animation:s-hop .5s cubic-bezier(.3,0,.4,1) infinite alternate;animation-delay:var(--d,0s)}
+.a-swing{transform-origin:100px 0;animation:s-swing 1.7s ease-in-out infinite alternate}
+.a-twinkle{animation:s-twinkle 1.5s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.a-road{animation:s-road .7s linear infinite}
+.a-wave{animation:s-wave 3.2s linear infinite}
+.a-wave.rev{animation-duration:4.4s;animation-direction:reverse}
+.a-spin{transform-origin:100px 84px;animation:s-spin 16s linear infinite}
+.a-pulse{transform-box:fill-box;transform-origin:center;animation:s-pulse 1.1s ease-in-out infinite alternate}
+.a-wiggle{animation:s-swing 0.7s ease-in-out infinite alternate}
+@keyframes s-steam{0%{transform:translateY(6px);opacity:0}30%{opacity:.95}100%{transform:translateY(-18px);opacity:0}}
+@keyframes s-note{0%{transform:translate(0,10px) rotate(-12deg);opacity:0}20%{opacity:1}100%{transform:translate(9px,-48px) rotate(16deg);opacity:0}}
+@keyframes s-bob{from{transform:translateY(0) scale(1.05,.93)}to{transform:translateY(-10px) scale(.97,1.04)}}
+@keyframes s-hop{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes s-swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes s-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes s-twinkle{from{opacity:.2}to{opacity:1}}
+@keyframes s-road{to{stroke-dashoffset:-18}}
+@keyframes s-wave{to{transform:translateX(-40px)}}
+@keyframes s-spin{to{transform:rotate(360deg)}}
+@keyframes s-pulse{to{transform:scale(1.16)}}
+
+/* ---------- dây cờ nỉ & con dấu khi đã thắt nơ ---------- */
+#bunting{display:block;width:100%;height:auto;overflow:visible;margin-bottom:-4px}
+#bunting .fl{transform-box:fill-box;transform-origin:50% 0}
+#bunting .fl path{transform-box:fill-box;transform-origin:50% 0;animation:s-sway 2.2s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.stamp{position:absolute;right:-4px;top:-18px;z-index:2;rotate:11deg;border:3px solid var(--red);color:var(--red);background:rgba(255,251,245,.92);
+  font-weight:800;font-size:13px;letter-spacing:.1em;padding:4px 11px;border-radius:10px;animation:stamp-in .7s var(--bounce) both}
+@keyframes stamp-in{from{scale:2.8;opacity:0}}
+
+
+/* ---------- 7. vé ---------- */
+.ticket{position:relative;width:100%;background:var(--felt);border-radius:22px;box-shadow:var(--shadow);transform-origin:50% 0}
+.ticket::before{content:"";position:absolute;inset:8px;border:2.4px dashed var(--red);border-radius:16px;pointer-events:none}
+.ticket-main{padding:30px 24px 20px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.t-eyebrow{font-size:12px;font-weight:800;letter-spacing:.2em;opacity:.65}
+.t-names{font-family:"Dancing Script",cursive;font-size:clamp(30px,9.5vw,40px);line-height:1.15;color:var(--red);overflow-wrap:anywhere}
+.t-names i{font-style:normal;color:var(--ink);opacity:.55;font-size:.8em}
+.t-date{font-weight:800;font-size:19px}
+.t-rows{width:100%;margin-top:4px}
+.t-extra{font-size:15px;font-weight:600;opacity:.85;overflow-wrap:anywhere}
+.ticket-stub{position:relative;border-top:2.4px dashed rgba(74,52,56,.3);margin:0 20px;padding:12px 0 22px;display:flex;align-items:center;justify-content:center;gap:10px}
+.ticket-stub::before,.ticket-stub::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--cream);box-shadow:inset 0 3px 4px -2px rgba(74,52,56,.3)}
+.ticket-stub::before{left:-32px}.ticket-stub::after{right:-32px}
+.ticket-stub .pal{width:46px}
+.ticket-stub .script{font-size:26px;color:var(--red)}
+
+/* ---------- nhạc nền ---------- */
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23D9364F' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:18px}
+.mhint{display:block;font-size:13px;font-weight:600;opacity:.72;margin-top:5px;line-height:1.35}
+.music-btn{
+  position:fixed;z-index:40;top:calc(12px + env(safe-area-inset-top));right:max(12px, calc(50vw - 218px));
+  appearance:none;border:0;cursor:pointer;width:50px;height:50px;border-radius:50%;padding:0;
+  background:radial-gradient(circle at 34% 28%,#FFF3C4,var(--butter) 75%);
+  box-shadow:0 3px 0 #D9B145, 0 10px 14px -8px rgba(74,52,56,.6), inset 0 0 0 3px #FBEBB4, inset 0 0 0 4.500px rgba(74,52,56,.14);
+  transition:transform .3s var(--bounce);
+}
+.music-btn:active{transform:scale(.88)}
+.music-btn svg{display:block;width:26px;height:26px;margin:auto;overflow:visible}
+.music-btn .bar{fill:var(--red-d);transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.3)}
+.music-btn.on .bar{animation:eq .7s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.music-btn .slash{stroke:var(--ink);stroke-width:2.600;stroke-linecap:round}
+.music-btn.on .slash{display:none}
+.music-btn.nudge{animation:mnudge 1.6s ease-in-out infinite}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes mnudge{0%,70%,100%{rotate:0deg}78%{rotate:-14deg}86%{rotate:12deg}94%{rotate:-6deg}}
+
+
+@media (min-width:480px){ .pal{width:84px} .walk{height:108px} }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .sew-in{clip-path:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="Bật hoặc tắt nhạc nền" hidden>
+  <svg viewBox="0 0 26 26" aria-hidden="true">
+    <rect class="bar" style="--d:0s" x="3" y="5" width="4.500" height="17" rx="2.200"/>
+    <rect class="bar" style="--d:-.35s" x="10.700" y="5" width="4.500" height="17" rx="2.200"/>
+    <rect class="bar" style="--d:-.6s" x="18.500" y="5" width="4.500" height="17" rx="2.200"/>
+    <path class="slash" d="M4 4L22 22"/>
+  </svg>
+</button>
+
+<main id="card">
+  <svg id="thread" aria-hidden="true">
+    <path id="thread-guide"/>
+    <path id="thread-red"/>
+    <g id="needle">
+      <path d="M-4 0 L22 0" stroke="#8E8A93" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M-2 0 L3 0" stroke="#FFF6EC" stroke-width="1" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <!-- =================== NGƯỜI MỜI =================== -->
+  <section id="creator" class="step" hidden>
+    <h1 class="brand script">Sợi chỉ đỏ</h1>
+    <p>Khâu một tấm thiệp mời hẹn hò, gửi riêng cho một người.</p>
+    <p id="creator-note" class="note" hidden>Link này thiếu tên người nhận mất rồi. Mình khâu một tấm thiệp mới nhé!</p>
+    <div class="pals-row"><span class="pal" data-yarn="shy"></span><span class="pal" data-yarn="clumsy"></span></div>
+    <form id="form" class="felt" novalidate>
+      <label>Tên người bạn muốn mời
+        <input id="f-to" type="text" maxlength="40" autocomplete="off" placeholder="Ví dụ: Ngọc Ánh">
+      </label>
+      <label>Tên của bạn
+        <input id="f-from" type="text" maxlength="40" autocomplete="off" placeholder="Ví dụ: Quốc Bảo">
+      </label>
+      <label>Lời nhắn ngắn (không bắt buộc)
+        <textarea id="f-msg" maxlength="160" rows="3" placeholder="Mai đi ăn gà rồi hát hò với mình nha?"></textarea>
+        <span class="count" id="f-count">0/160</span>
+      </label>
+      <label>Ngày hẹn <input id="f-date" type="date"></label>
+      <div class="planbox" role="group" aria-label="Lịch trình buổi hẹn">
+        <p>Lịch trình buổi hẹn (người ấy sẽ thấy đúng như vầy)</p>
+        <div id="f-rows"></div>
+        <button class="btn btn--ghost btn--sm" id="f-add" type="button">+ Thêm chặng</button>
+      </div>
+      <label>Nhạc nền khi mở thiệp
+        <select id="f-music">
+          <option value="1">Hộp nhạc: Dịu dàng</option>
+          <option value="2">Hộp nhạc: Tung tăng</option>
+          <option value="3">Hộp nhạc: Đêm trăng</option>
+          <option value="url">Bài hát của mình (dán link)</option>
+          <option value="0">Không nhạc</option>
+        </select>
+      </label>
+      <label id="f-murl-wrap" hidden>Link bài hát
+        <input id="f-murl" type="text" inputmode="url" maxlength="400" autocomplete="off" placeholder="https://…/bai-hat.mp3 hoặc link YouTube">
+        <span class="mhint">Chắc nhất là link thẳng tới file nhạc (.mp3, .m4a) hoặc để file cạnh index.html rồi gõ tên file, ví dụ <b>nhac.mp3</b>. Link YouTube cũng được nhưng một số máy sẽ không tự phát.</span>
+      </label>
+      <button class="btn btn--ghost btn--sm" id="f-listen" type="button">▶ Nghe thử</button>
+      <p class="err" id="f-err" role="alert"></p>
+      <button class="btn" type="submit">Tạo thiệp</button>
+    </form>
+    <div id="result" class="felt felt--butter" hidden>
+      <p><b>Thiệp khâu xong rồi!</b> Gửi link này cho <b class="name" id="r-to"></b> nhé:</p>
+      <input id="r-link" type="text" readonly aria-label="Link thiệp">
+      <div class="btn-row">
+        <button class="btn" id="r-copy" type="button">Sao chép link</button>
+        <a class="btn btn--ghost" id="r-open" target="_blank" rel="noopener">Xem thử</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== NGƯỜI ĐƯỢC MỜI =================== -->
+  <!-- 1. Phong bì -->
+  <section id="s-envelope" class="step" hidden>
+    <p class="eyebrow">Có một lá thư khâu kín gửi</p>
+    <h1 class="script big name" data-name="to"></h1>
+    <div class="env-wrap">
+      <span class="pal env-pal l" data-yarn="shy"></span>
+      <span class="pal env-pal r" data-yarn="clumsy"></span>
+      <svg id="env" class="closed" viewBox="0 -56 300 300" role="img" aria-label="Phong bì vải đang được khâu kín bằng chỉ đỏ">
+        <g id="env-letter">
+          <rect x="34" y="46" width="232" height="140" rx="8" fill="#FFFDF8" stroke="rgba(74,52,56,.15)"/>
+          <path d="M60 74h120M60 94h160M60 114h90" stroke="rgba(74,52,56,.16)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M214 62l12 12m0-12l-12 12M234 62l12 12m0-12l-12 12" stroke="#D9364F" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <rect x="10" y="30" width="280" height="172" rx="14" fill="#F3D9C4"/>
+        <rect x="17" y="37" width="266" height="158" rx="9" fill="none" stroke="#FFF6EC" stroke-width="2" stroke-dasharray="7 5" opacity=".9"/>
+        <path d="M12 200 L122 122 M288 200 L178 122" stroke="rgba(74,52,56,.1)" stroke-width="2"/>
+        <path id="env-flap" d="M12 30 L138 128 Q150 137 162 128 L288 30 Z"/>
+        <g id="env-stitches"></g>
+        <path id="env-pull" d="M150 134 L150 152"/>
+        <g id="env-handle" tabindex="0" role="button" aria-label="Kéo hoặc chạm vào đầu chỉ để tháo đường may và mở thư">
+          <circle r="28" fill="transparent"/>
+          <g class="bob">
+            <circle r="14" fill="#F6D77A" stroke="#D9B145" stroke-width="2"/>
+            <circle r="9.500" fill="none" stroke="rgba(74,52,56,.2)" stroke-width="1.2"/>
+            <circle cx="-3.6" cy="-3.6" r="1.9" fill="#4A3438"/><circle cx="3.6" cy="-3.6" r="1.9" fill="#4A3438"/>
+            <circle cx="-3.6" cy="3.6" r="1.9" fill="#4A3438"/><circle cx="3.6" cy="3.6" r="1.9" fill="#4A3438"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <p class="hint" id="env-hint">Kéo chiếc cúc ở đầu chỉ xuống để tháo đường may</p>
+    <button class="btn btn--ghost btn--sm" id="env-tap" type="button">Hoặc chạm vào đây để tháo chỉ</button>
+  </section>
+
+  <!-- 2. Thêu tên -->
+  <section id="s-name" class="step" hidden>
+    <p class="eyebrow sew-in">Thân gửi</p>
+    <h2 class="sr-only" data-name="to"></h2>
+    <canvas id="stitch" aria-hidden="true" width="10" height="10"></canvas>
+    <svg class="swash" viewBox="0 0 240 24" aria-hidden="true"><path pathLength="1" d="M6 14 C40 2 70 22 110 12 S190 4 234 12"/></svg>
+    <p class="soft sew-in" id="name-sub">Từng mũi chỉ ở đây đều thêu riêng cho bạn đó.</p>
+    <p class="cue">cuộn xuống theo sợi chỉ<i>↓</i></p>
+  </section>
+
+  <!-- 3. Lời mời -->
+  <section id="s-invite" class="step" hidden>
+    <div class="walk" id="walk">
+      <svg class="wt" aria-hidden="true"><path id="walk-path"/></svg>
+      <span class="pal walker" id="w-shy" data-yarn="shy"></span>
+      <span class="pal walker" id="w-clumsy" data-yarn="clumsy"></span>
+    </div>
+    <div class="felt invite-card">
+      <p class="sew-in"><b class="name" data-name="from"></b> muốn rủ <b class="name" data-name="to"></b></p>
+      <h2 class="script sew-in">đi hẹn hò một buổi nha?</h2>
+      <blockquote id="msg" class="sew-in" hidden></blockquote>
+      <p class="plan-day sew-in" id="plan-day"></p>
+    </div>
+    <p class="cue">xem tụi mình đi đâu nè<i>↓</i></p>
+  </section>
+
+  <!-- Lịch trình: người nhận chỉ cần cuộn xem -->
+  <section id="s-plan" class="step multi" hidden>
+    <div class="seg plan-head">
+      <p class="eyebrow sew-in">Lịch trình của tụi mình</p>
+      <h2 class="script big sew-in" id="pl-date"></h2>
+      <p class="countdown sew-in" id="pl-count"></p>
+      <p class="cue">mỗi khung thêu là một chặng<i>↓</i></p>
+    </div>
+    <div id="stops"></div>
+  </section>
+
+  <!-- 4. Trả lời -->
+  <section id="s-answer" class="step" hidden>
+    <svg id="bunting" viewBox="0 0 320 64" aria-hidden="true" hidden></svg>
+    <h2 class="title2 sew-in">Bạn thấy sao nè?</h2>
+    <p class="soft sew-in" id="bow-help">Nếu đồng ý, kéo hai hạt cúc ra hai bên để thắt nơ. Không bắt buộc đâu nha.</p>
+    <div class="felt bow-wrap">
+      <svg id="bow" viewBox="0 0 300 170" role="img" aria-label="Hai đầu chỉ đỏ đang chờ được thắt thành nơ">
+        <g id="bow-all">
+          <path class="tail" id="tail-l"/><path class="tail" id="tail-r"/>
+          <g id="bow-loops">
+            <path class="loop" d="M150 80 C128 44 82 50 92 80 C82 110 128 116 150 80 Z"/>
+            <path class="loop" d="M150 80 C172 44 218 50 208 80 C218 110 172 116 150 80 Z"/>
+          </g>
+          <circle id="bow-knot" cx="150" cy="80" r="13"/>
+        </g>
+        <g class="bead" id="bead-l" tabindex="0" role="button" aria-label="Kéo hoặc chạm đầu chỉ bên trái">
+          <circle r="26" fill="transparent"/><circle class="b" r="12"/>
+          <circle cx="-3" r="1.7" fill="#4A3438"/><circle cx="3" r="1.7" fill="#4A3438"/>
+          <path class="arrow" d="M-20 0h-12m5-5l-5 5 5 5"/>
+        </g>
+        <g class="bead" id="bead-r" tabindex="0" role="button" aria-label="Kéo hoặc chạm đầu chỉ bên phải">
+          <circle r="26" fill="transparent"/><circle class="b" r="12"/>
+          <circle cx="-3" r="1.7" fill="#4A3438"/><circle cx="3" r="1.7" fill="#4A3438"/>
+          <path class="arrow" d="M20 0h12m-5-5l5 5-5 5"/>
+        </g>
+      </svg>
+      <div class="bow-pals"><span class="pal" id="bow-shy" data-yarn="shy"></span><span class="pal" id="bow-clumsy" data-yarn="clumsy"></span></div>
+    </div>
+    <p id="yes-msg" class="script sew-in" hidden>Nơ thắt rồi, hẹn nhau nhé!</p>
+    <div class="btn-col" id="answer-btns">
+      <button class="btn" id="bow-tap" type="button">Chạm để thắt nơ — mình đồng ý</button>
+      <button class="btn btn--ghost btn--sm" id="think" type="button">Để mình nghĩ thêm</button>
+    </div>
+    <div id="wait" class="felt felt--sage" hidden>
+      <div class="knit">
+        <span class="pal" id="knit-pal" data-yarn="shy"></span>
+        <svg class="kn" viewBox="0 0 120 116" aria-hidden="true">
+          <g id="knit-rows"></g>
+          <path class="nd a" d="M30 8 L74 38"/><path class="nd b" d="M90 8 L46 38"/>
+          <circle cx="30" cy="8" r="4" fill="#D9364F"/><circle cx="90" cy="8" r="4" fill="#D9364F"/>
+        </svg>
+      </div>
+      <p><b>Không sao hết.</b> Bạn len sẽ ngồi đan khăn chờ, bao lâu cũng được, không ai giục đâu.</p>
+      <p class="soft">Khi nào sẵn sàng, hai đầu chỉ vẫn nằm ngay phía trên.</p>
+      <button class="btn btn--ghost btn--sm" id="think-share" type="button">Nhắn <span class="name" data-name="from2"></span> là mình cần thêm chút thời gian</button>
+    </div>
+  </section>
+
+  <!-- 7. Vé -->
+  <section id="s-ticket" class="step" hidden>
+    <h2 class="title2 sew-in">Vé hẹn hò của tụi mình</h2>
+    <div class="ticket" id="ticket">
+      <div class="stamp" id="stamp" hidden>ĐÃ NHẬN LỜI</div>
+      <div class="ticket-main">
+        <p class="t-eyebrow">VÉ HẸN HÒ · THÊU TAY</p>
+        <p class="t-names"><span class="name" data-name="from"></span> <i>&amp;</i> <span class="name" data-name="to"></span></p>
+        <p class="t-date" id="t-date"></p>
+        <ul class="t-rows plan" id="t-rows"></ul>
+        <p class="t-extra" id="t-extra"></p>
+      </div>
+      <div class="ticket-stub">
+        <span class="pal" data-yarn="shy"></span>
+        <span class="script">hẹn nhé!</span>
+        <span class="pal" data-yarn="clumsy"></span>
+      </div>
+    </div>
+    <div class="btn-col">
+      <button class="btn" id="t-send" type="button" hidden>Gửi câu trả lời cho <span class="name" data-name="from2"></span></button>
+      <div class="btn-row">
+        <button class="btn btn--ghost btn--sm" id="t-png" type="button">Lưu vé thành ảnh</button>
+        <button class="btn btn--ghost btn--sm" id="t-ics" type="button">Thêm vào lịch</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   NỘI DUNG BUỔI HẸN — sửa ở đây nếu muốn đổi mặc định.
+   Người gửi sửa được ngày và từng chặng ngay trong form "Tạo thiệp" (lưu vào link).
+   Người nhận chỉ xem, không phải chọn gì.
+   ===================================================================== */
+const CONFIG = {
+  date: '2026-12-27',                                   // ngày hẹn mặc định (YYYY-MM-DD)
+  plan: [                                               // s = giờ bắt đầu, e = giờ kết thúc (để '' nếu không cần)
+    { s: '20:00', e: '21:00', label: 'Ăn gà Hawa' },
+    { s: '21:00', e: '22:30', label: 'Hát ở Musicbox' },
+    { s: '22:30', e: '',      label: 'Về cùng nhau' }
+  ]
+};
+const MAX_STOPS = 6;
+const DEFAULT_MUSIC = '1';                              // nhạc nền mặc định: 1–3 = hộp nhạc có sẵn, 0 = không nhạc
+
+/* ---------- tiện ích ---------- */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const pad = n => String(n).padStart(2, '0');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function cleanText(s, max) {
+  s = String(s == null ? '' : s);
+  try { s = s.normalize('NFC'); } catch (e) {}
+  s = s.replace(/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim();
+  return Array.from(s).slice(0, max).join('').trim();
+}
+function parseDate(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+  if (!m) return null;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return (d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3]) ? d : null;
+}
+function parseTime(s) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(s || '');
+  if (!m) return null;
+  const h = +m[1], mi = +m[2];
+  return (h < 24 && mi < 60) ? h * 60 + mi : null;
+}
+const DOW = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+const fmtDate = d => `${DOW[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1}`;
+const fmtDateY = d => `${fmtDate(d)}/${d.getFullYear()}`;
+const fmtT = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mi = m % 60; return h + 'h' + (mi ? pad(mi) : ''); };
+const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const hhmm = m => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+
+function planRow(time, label) {
+  const li = el('li');
+  li.append(el('span', 'tm', time), el('span', 'lb', label));
+  return li;
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = el('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    return ok;
+  }
+}
+async function shareText(text) {
+  if (navigator.share) {
+    try { await navigator.share({ text }); return 'shared'; }
+    catch (e) { if (e && e.name === 'AbortError') return 'cancel'; }
+  }
+  return (await copyText(text)) ? 'copied' : 'fail';
+}
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = el('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+function svgPoint(svg, e) {
+  const m = svg.getScreenCTM();
+  if (!m) return { x: 0, y: 0 };
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(m.inverse());
+}
+/* ngắt dòng cho canvas, tự bẻ từ quá dài */
+function wrapLines(ctx, text, maxW) {
+  const out = []; let line = '';
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    if (line && ctx.measureText(line + ' ' + word).width <= maxW) { line += ' ' + word; continue; }
+    if (line) { out.push(line); line = ''; }
+    let chars = Array.from(word);
+    while (chars.length > 1 && ctx.measureText(chars.join('')).width > maxW) {
+      let n = 1;
+      while (n < chars.length && ctx.measureText(chars.slice(0, n + 1).join('')).width <= maxW) n++;
+      out.push(chars.slice(0, n).join('')); chars = chars.slice(n);
+    }
+    line = chars.join('');
+  }
+  if (line) out.push(line);
+  return out;
+}
+
+/* ---------- GSAP (kèm bản thay thế tối giản nếu CDN không tải được) ---------- */
+function gsapShim() {
+  const list = t => typeof t === 'string' ? $$(t) : (Array.isArray(t) || t instanceof NodeList ? Array.from(t) : [t]);
+  const SKIP = { duration: 1, ease: 1, delay: 1, onUpdate: 1, onComplete: 1, yoyo: 1, repeat: 1, svgOrigin: 1, transformOrigin: 1, stagger: 1 };
+  const apply = (t, v) => {
+    const backToStart = v.yoyo && (v.repeat % 2 === 1);
+    if (!backToStart && v.repeat !== -1) list(t).forEach(o => {
+      if (!o) return;
+      if (o.nodeType !== 1) { for (const k in v) if (!SKIP[k]) o[k] = v[k]; return; }
+      const g = o._g = Object.assign(o._g || {}, v);
+      if (v.svgOrigin) { o.style.transformBox = 'view-box'; o.style.transformOrigin = v.svgOrigin.split(' ').map(n => n + 'px').join(' '); }
+      if (v.transformOrigin) o.style.transformOrigin = v.transformOrigin;
+      const sx = g.scaleX != null ? g.scaleX : (g.scale != null ? g.scale : 1);
+      const sy = g.scaleY != null ? g.scaleY : (g.scale != null ? g.scale : 1);
+      o.style.transform = `translate(${g.x || 0}px,${g.y || 0}px) rotate(${g.rotation || 0}deg) scale(${sx},${sy})`;
+      if (v.opacity != null) o.style.opacity = v.opacity;
+    });
+    if (v.onUpdate) v.onUpdate();
+    if (v.onComplete) setTimeout(v.onComplete, 0);
+  };
+  const api = {
+    to: (t, v) => apply(t, v), set: (t, v) => apply(t, v), fromTo: (t, a, v) => apply(t, v),
+    killTweensOf() {},
+    timeline(o = {}) {
+      const tl = {
+        to(t, v) { apply(t, v); return tl; }, set(t, v) { apply(t, v); return tl; },
+        fromTo(t, a, v) { apply(t, v); return tl; }, call(fn) { fn(); return tl; }
+      };
+      setTimeout(() => { if (o.onUpdate) o.onUpdate(); if (o.onComplete) o.onComplete(); }, 0);
+      return tl;
+    },
+    globalTimeline: { timeScale() {} }
+  };
+  return api;
+}
+const gsap = window.gsap || gsapShim();
+if (RM) gsap.globalTimeline.timeScale(60);   // tôn trọng "giảm chuyển động": mọi tween gần như tức thì
+
+/* ---------- đọc tham số ---------- */
+const qs = new URLSearchParams(location.search);
+const P = {
+  to:   cleanText(qs.get('to'), 40),
+  from: cleanText(qs.get('from'), 40),
+  msg:  cleanText(qs.get('msg'), 160),
+  date: parseDate(qs.get('d')) || parseDate(CONFIG.date) || today0(),
+  plan: parsePlan(qs.get('p'))
+};
+if (!P.plan.length) P.plan = defaultPlan();
+P.music = parseMusic(qs.get('m'), qs.get('mu'));
+const names = {
+  to: P.to,
+  from: P.from || 'Một người đặc biệt',
+  from2: P.from || 'người ấy'
+};
+const state = { tied: false };
+
+/* =====================================================================
+   BẠN LEN
+   ===================================================================== */
+let yarnUid = 0;
+const MOUTH = {
+  neutral: 'M44 68 q6 4 12 0',
+  happy:   'M41 66 q9 11 18 0',
+  shy:     'M46 69 q4 2.5 8 0',
+  wow:     'M47 68 a3 3.4 0 1 0 6 0 a3 3.4 0 1 0 -6 0'
+};
+function yarnSVG(kind) {
+  const c = kind === 'shy'
+    ? { base: '#A8BFA0', dark: '#86A07D', light: '#C9DAC2' }
+    : { base: '#F6D77A', dark: '#DDB549', light: '#FCEDB8' };
+  const id = 'yc' + (++yarnUid);
+  const tail = kind === 'shy'
+    ? 'M84 80 q13 5 8 15 q-5 8 -15 4'
+    : 'M15 76 q-15 3 -9 15 q6 10 17 2 q6 -6 -3 -9';
+  const eye = cx => `<g class="eye"><ellipse cx="${cx}" cy="55" rx="7.5" ry="8.5" fill="#fff"/><g class="pupil"><circle cx="${cx}" cy="56" r="4" fill="#4A3438"/><circle cx="${cx + 1.6}" cy="54.2" r="1.3" fill="#fff"/></g></g>`;
+  return `<svg class="yarn yarn--${kind}" viewBox="0 0 100 112" aria-hidden="true">
+    <ellipse class="yarn-shadow" cx="50" cy="104" rx="28" ry="5"/>
+    <g class="yarn-all">
+      <path d="${tail}" fill="none" stroke="${c.dark}" stroke-width="3.2" stroke-linecap="round"/>
+      <clipPath id="${id}"><circle cx="50" cy="56" r="40"/></clipPath>
+      <circle cx="50" cy="56" r="40" fill="${c.base}"/>
+      <g clip-path="url(#${id})" fill="none" stroke-linecap="round">
+        <path d="M8 40 Q50 10 92 44" stroke="${c.light}" stroke-width="3"/>
+        <path d="M6 54 Q50 22 94 58" stroke="${c.dark}" stroke-width="2" opacity=".5"/>
+        <path d="M10 78 Q52 46 92 76" stroke="${c.light}" stroke-width="3" opacity=".8"/>
+        <path d="M20 22 Q64 50 62 98" stroke="${c.dark}" stroke-width="2" opacity=".45"/>
+        <path d="M40 14 Q84 46 78 92" stroke="${c.light}" stroke-width="2.500" opacity=".7"/>
+        <path d="M14 90 Q50 72 88 88" stroke="${c.dark}" stroke-width="2" opacity=".4"/>
+      </g>
+      <ellipse class="cheek" cx="26" cy="68" rx="7" ry="4.500"/>
+      <ellipse class="cheek" cx="74" cy="68" rx="7" ry="4.500"/>
+      ${eye(37)}${eye(63)}
+      <path class="mouth" d="${kind === 'shy' ? MOUTH.shy : MOUTH.neutral}"/>
+    </g>
+  </svg>`;
+}
+const yarnOf = host => {
+  if (typeof host === 'string') host = $(host);
+  return host && (host.matches('.yarn') ? host : $('.yarn', host));
+};
+function mood(host, m) {
+  const y = yarnOf(host); if (!y) return;
+  $('.mouth', y).setAttribute('d', MOUTH[m] || MOUTH.neutral);
+  y.classList.toggle('blush', m === 'happy' || m === 'shy');
+}
+function hop(host, h = 14, delay = 0) {
+  const y = yarnOf(host); if (!y) return;
+  gsap.timeline({ delay })
+    .to(y, { y: -h, scaleY: 1.06, scaleX: .96, duration: .2, ease: 'power2.out', transformOrigin: '50% 100%' })
+    .to(y, { y: 0, duration: .17, ease: 'power2.in' })
+    .to(y, { scaleY: .86, scaleX: 1.1, duration: .08 })
+    .to(y, { scaleY: 1, scaleX: 1, duration: .6, ease: 'elastic.out(1.1,.4)' });
+}
+function initYarns() {
+  $$('[data-yarn]').forEach(host => {
+    host.innerHTML = yarnSVG(host.dataset.yarn);
+    const y = $('.yarn', host);
+    if (!RM) {
+      const loop = () => {
+        y.classList.add('blink');
+        setTimeout(() => y.classList.remove('blink'), 130);
+        setTimeout(loop, 1900 + Math.random() * 3600);
+      };
+      setTimeout(loop, 600 + Math.random() * 3000);
+    }
+  });
+  /* chạm vào bạn len: bạn nhút nhát đỏ mặt co lại, bạn hậu đậu lăn một vòng */
+  document.addEventListener('click', e => {
+    const y = e.target.closest && e.target.closest('.yarn'); if (!y) return;
+    if (y.classList.contains('yarn--shy')) {
+      y.classList.add('blush');
+      gsap.timeline().to(y, { scaleX: .9, scaleY: .9, duration: .15, transformOrigin: '50% 100%' })
+        .to(y, { scaleX: 1, scaleY: 1, duration: .8, ease: 'elastic.out(1,.35)' }, '+=.35');
+      setTimeout(() => y.classList.remove('blush'), 1600);
+    } else {
+      gsap.fromTo(y, { rotation: 0 }, { rotation: 360, duration: .9, ease: 'back.out(1.4)', transformOrigin: '50% 52%', onComplete: () => gsap.set(y, { rotation: 0 }) });
+    }
+  });
+  /* mắt nhìn theo con trỏ / ngón tay */
+  let ptr = null, raf = 0;
+  const look = () => {
+    raf = 0; if (!ptr) return;
+    const vh = innerHeight;
+    $$('.yarn').forEach(y => {
+      const r = y.getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > vh) return;
+      const cx = r.left + r.width / 2, cy = r.top + r.height * .5;
+      let dx = ptr.x - cx, dy = ptr.y - cy;
+      const dist = Math.hypot(dx, dy) || 1;
+      let k = Math.min(1, dist / 90) * 3.2;
+      const shyClose = y.classList.contains('yarn--shy') && dist < r.width * 1.1;
+      if (shyClose) k = -k * .7;                        // bạn nhút nhát: lại gần quá là ngó lơ chỗ khác
+      y.classList.toggle('blush', shyClose || y.dataset.keepBlush === '1');
+      const ox = dx / dist * k, oy = dy / dist * k;
+      y.querySelectorAll('.pupil').forEach(p => { p.style.transform = `translate(${ox.toFixed(2)}px,${oy.toFixed(2)}px)`; });
+    });
+  };
+  const track = (x, y) => { ptr = { x, y }; if (!raf) raf = requestAnimationFrame(look); };
+  addEventListener('pointermove', e => track(e.clientX, e.clientY), { passive: true });
+  addEventListener('pointerdown', e => track(e.clientX, e.clientY), { passive: true });
+  addEventListener('scroll', () => { if (ptr && !raf) raf = requestAnimationFrame(look); }, { passive: true });
+  document.addEventListener('focusin', e => {
+    if (!e.target.matches || !e.target.matches('input,textarea')) return;
+    const r = e.target.getBoundingClientRect(); track(r.left + r.width / 2, r.top + r.height / 2);
+  });
+}
+
+/* =====================================================================
+   SỢI CHỈ ĐỎ XUYÊN TRANG
+   ===================================================================== */
+const Thread = (() => {
+  const card = $('#card'), svg = $('#thread'), guide = $('#thread-guide'), red = $('#thread-red'), needle = $('#needle');
+  let L = 0, ys = [], cur = 0, target = 0, raf = 0, buildRaf = 0, H = 0;
+  function build() {
+    buildRaf = 0;
+    const W = card.clientWidth; H = card.offsetHeight;
+    const secs = [];
+    $$('.step', card).filter(s => !s.hidden).forEach(s => { if (s.classList.contains('multi')) secs.push(...$$('.seg', s)); else secs.push(s); });
+    if (!W || !secs.length) return;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const pts = [[W / 2, 0]], cardTop = card.getBoundingClientRect().top;
+    secs.forEach((s, i) => {
+      const top = s.getBoundingClientRect().top - cardTop, h = s.offsetHeight;
+      pts.push([i % 2 ? W - 13 : 13, top + h * .5]);
+      pts.push([W / 2, top + h - (i === secs.length - 1 ? 26 : 0)]);
+    });
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], k = (y1 - y0) * .5;
+      d += ` C${x0} ${y0 + k} ${x1} ${y1 - k} ${x1} ${y1}`;
+    }
+    guide.setAttribute('d', d); red.setAttribute('d', d);
+    L = red.getTotalLength();
+    const n = Math.max(2, Math.ceil(L / 14));
+    ys = new Array(n + 1);
+    for (let i = 0; i <= n; i++) ys[i] = red.getPointAtLength(L * i / n).y;
+    red.style.strokeDasharray = L;
+    update(true);
+    Decor.measure();
+  }
+  function lenAtY(y) {
+    const n = ys.length - 1;
+    if (y <= ys[0]) return 0;
+    if (y >= ys[n]) return L;
+    let lo = 0, hi = n;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (ys[mid] < y) lo = mid; else hi = mid; }
+    const t = (y - ys[lo]) / ((ys[hi] - ys[lo]) || 1);
+    return (lo + t) / n * L;
+  }
+  function paint() {
+    red.style.strokeDashoffset = Math.max(0, L - cur);
+    const a = red.getPointAtLength(cur), b = red.getPointAtLength(Math.min(L, cur + 2));
+    const ang = (b.x === a.x && b.y === a.y) ? 90 : Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    needle.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+  }
+  function tick() {
+    raf = 0;
+    cur += (target - cur) * .16;                 // chỉ "đuổi theo" tay cuộn, có độ trễ đàn hồi nhẹ
+    if (Math.abs(target - cur) < .6) cur = target; else raf = requestAnimationFrame(tick);
+    paint();
+  }
+  function update(force) {
+    if (!L) return;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const frac = maxScroll > 4 ? clamp(scrollY / maxScroll, 0, 1) : 0;
+    const y = scrollY - card.offsetTop + innerHeight * (.56 + .44 * frac);
+    target = lenAtY(y);
+    if (RM || force === true && cur > L) { cur = target; paint(); return; }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  const schedule = () => { if (!buildRaf) buildRaf = requestAnimationFrame(build); };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', schedule);
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(card);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  return { build: schedule };
+})();
+
+/* hiện chữ kiểu khâu khi cuộn tới */
+/* Trình duyệt tính cả clip-path của chính phần tử khi xét giao cắt, nên ta quan sát phần tử CHA
+   rồi mới "khâu" các dòng chữ con hiện ra lần lượt. */
+const sewIO = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const t = en.target;
+    sewIO.unobserve(t);
+    if (t.classList.contains('pop')) t.classList.add('in');
+    Array.from(t.children).filter(c => c.classList.contains('sew-in') && !c.classList.contains('in')).forEach((c, k) => {
+      c.style.transitionDelay = (k * 0.16) + 's';
+      c.classList.add('in');
+    });
+  });
+}, { threshold: 0, rootMargin: '0px 0px -14% 0px' }) : null;
+function watchSew() {
+  $$('.pop:not(.in)').forEach(e => sewIO ? sewIO.observe(e) : e.classList.add('in'));
+  $$('.sew-in:not(.in)').forEach(e => sewIO ? sewIO.observe(e.parentElement) : e.classList.add('in'));
+}
+function onceVisible(target, fn, threshold = .3) {
+  if (!('IntersectionObserver' in window)) { fn(); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold });
+  io.observe(target);
+}
+function unlock(...ids) {
+  ids.forEach(id => { const s = $(id); if (s) s.hidden = false; });
+  Thread.build();
+}
+function goTo(id, block = 'start') {
+  const s = $(id); if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block });
+}
+
+/* =====================================================================
+   CHẾ ĐỘ NGƯỜI MỜI
+   ===================================================================== */
+/* =====================================================================
+   NHẠC NỀN
+   - 3 giai điệu hộp nhạc tự sáng tác, tổng hợp bằng Web Audio (không cần file nào)
+   - hoặc bài hát riêng của người gửi: link file nhạc / tên file cạnh index.html / link YouTube
+   Trình duyệt chỉ cho phát tiếng sau khi người dùng chạm vào trang,
+   nên nhạc bắt đầu ở cú chạm đầu tiên (thường là lúc kéo chỉ mở phong bì).
+   ===================================================================== */
+const TUNES = {
+  1: { bpm: 104, beats: 3,
+       ch:  'C3 E4 G4 | A2 C4 E4 | F2 A3 C4 | G2 B3 D4 | C3 E4 G4 | A2 C4 E4 | F2 A3 C4 | G2 B3 D4',
+       mel: 'E5:1 G5:1 C6:1 | B5:1 A5:1 E5:1 | F5:1 A5:1 C6:1 | B5:1.5 G5:.5 D5:1 | E5:1 G5:.5 A5:.5 G5:1 | C6:1 A5:1 E5:1 | D5:1 F5:1 A5:1 | G5:2 -:1' },
+  2: { bpm: 126, beats: 4,
+       ch:  'G2 B3 D4 | E2 G3 B3 | C3 E3 G3 | D3 F#3 A3',
+       mel: 'D5:.5 G5:.5 B5:.5 G5:.5 A5:1 B5:1 | G5:.5 E5:.5 G5:.5 B5:.5 A5:1 G5:1 | E5:.5 G5:.5 C6:.5 G5:.5 A5:1 G5:1 | F#5:.5 A5:.5 D6:1 A5:1 -:1' },
+  3: { bpm: 76, beats: 4,
+       ch:  'F2 A3 C4 | C3 E3 G3 | G2 B3 D4 | A2 C4 E4',
+       mel: 'A5:1.5 C6:.5 F5:2 | G5:1.5 E5:.5 C5:2 | B5:1.5 D6:.5 G5:2 | A5:1 E5:1 C6:2' }
+};
+function midiOf(name) {
+  const m = /^([A-G])(#?)(\d)$/.exec(name); if (!m) return null;
+  return 12 * (+m[3] + 1) + { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] ? 1 : 0);
+}
+function musicFromUrl(v) {
+  v = String(v || '').trim().slice(0, 400);
+  if (!v) return null;
+  const y = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/.exec(v);
+  if (y) return { type: 'yt', v: y[1] };
+  try {
+    const u = new URL(v, location.href);
+    if (!/^(https?|file):$/.test(u.protocol)) return null;       // chặn javascript:, data:…
+    return { type: 'url', v: u.href };
+  } catch (e) { return null; }
+}
+function parseMusic(m, mu) {
+  const fromUrl = musicFromUrl(mu);
+  if (fromUrl) return fromUrl;
+  if (m == null || m === '') m = DEFAULT_MUSIC;
+  if (String(m) === '0') return { type: 'none' };
+  return { type: 'box', v: /^[123]$/.test(String(m)) ? +m : 1 };
+}
+
+/* hộp nhạc tổng hợp */
+function BoxPlayer(tune) {
+  const spb = 60 / tune.bpm, events = [];
+  let t = 0;
+  tune.mel.replace(/\|/g, ' ').split(/\s+/).filter(Boolean).forEach(tok => {
+    const [n, d] = tok.split(':'), midi = midiOf(n);
+    if (midi != null) events.push({ t, n: midi, g: .34 });
+    t += parseFloat(d) || 0;
+  });
+  const bars = tune.ch.split('|').map(b => b.trim().split(/\s+/).map(midiOf));
+  bars.forEach((c, b) => {
+    const base = b * tune.beats;
+    events.push({ t: base, n: c[0], g: .26 });
+    if (tune.beats === 3) { events.push({ t: base + 1, n: c[1], g: .1 }, { t: base + 1, n: c[2], g: .1 }, { t: base + 2, n: c[1], g: .08 }, { t: base + 2, n: c[2], g: .08 }); }
+    else { events.push({ t: base + 1, n: c[2], g: .11 }, { t: base + 2, n: c[1] + 12, g: .11 }, { t: base + 3, n: c[2], g: .11 }); }
+  });
+  events.sort((a, b) => a.t - b.t);
+  const loopLen = bars.length * tune.beats;
+  let ctx = null, master, timer = 0, t0 = 0, idx = 0;
+  function voice(n, when, gain) {
+    const f = 440 * Math.pow(2, (n - 69) / 12);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(.0001, when);
+    g.gain.exponentialRampToValueAtTime(gain, when + .008);
+    g.gain.exponentialRampToValueAtTime(.0001, when + 1.7);
+    g.connect(master);
+    [[1, 1], [3.010, .13], [5.400, .04]].forEach(([mul, amp]) => {            // âm bội kiểu răng lược hộp nhạc
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f * mul; og.gain.value = amp;
+      o.connect(og); og.connect(g); o.start(when); o.stop(when + 1.75);
+    });
+  }
+  function sched() {
+    for (let guard = 0; guard < 64; guard++) {
+      const ev = events[idx % events.length], loop = Math.floor(idx / events.length);
+      const when = t0 + (loop * loopLen + ev.t) * spb;
+      if (when > ctx.currentTime + .4) break;
+      voice(ev.n, Math.max(when, ctx.currentTime + .01), ev.g);
+      idx++;
+    }
+  }
+  return {
+    async play() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      try {
+        if (!ctx) {
+          ctx = new AC();
+          master = ctx.createGain(); master.gain.value = .0001;
+          const delay = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain();
+          delay.delayTime.value = .31; fb.gain.value = .3; wet.gain.value = .32;
+          master.connect(ctx.destination); master.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(ctx.destination);
+          t0 = ctx.currentTime + .12;
+        }
+        await ctx.resume();
+        if (ctx.state !== 'running') return false;
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setValueAtTime(.0001, ctx.currentTime);
+        master.gain.exponentialRampToValueAtTime(.8, ctx.currentTime + 1.2);       // vào nhạc êm
+        if (!timer) { sched(); timer = setInterval(sched, 90); }
+        return true;
+      } catch (e) { return false; }
+    },
+    pause() { clearInterval(timer); timer = 0; if (ctx && ctx.state === 'running') ctx.suspend(); },
+    destroy() { clearInterval(timer); timer = 0; if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; } }
+  };
+}
+/* file nhạc của người gửi */
+function FilePlayer(url, onFail) {
+  const a = new Audio();
+  a.loop = true; a.preload = 'auto'; a.volume = .6;
+  let dead = false;
+  a.addEventListener('error', () => { if (!dead) onFail(); });
+  a.src = url;
+  return {
+    play() { return a.play().then(() => true, () => false); },
+    pause() { a.pause(); },
+    destroy() { dead = true; a.pause(); a.removeAttribute('src'); a.load(); }
+  };
+}
+/* YouTube (cố gắng hết mức: một số máy/video không cho tự phát) */
+function TubePlayer(id, onFail) {
+  let player = null, ready = false, state = -1, dead = false;
+  const box = el('div'); box.style.cssText = 'position:fixed;left:-400px;top:0;width:200px;height:200px;opacity:0;pointer-events:none';
+  const host = el('div'); box.appendChild(host); document.body.appendChild(box);
+  const make = () => {
+    if (dead) return;
+    player = new window.YT.Player(host, {
+      width: 200, height: 200, videoId: id,
+      playerVars: { playsinline: 1, controls: 0, rel: 0, loop: 1, playlist: id },
+      events: {
+        onReady: () => { ready = true; try { player.setVolume(60); } catch (e) {} },
+        onError: () => { if (!dead) onFail(); },
+        onStateChange: e => { state = e.data; if (e.data === 0) { player.seekTo(0); player.playVideo(); } }
+      }
+    });
+  };
+  if (window.YT && window.YT.Player) make();
+  else {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); make(); };
+    if (!$('script[data-yt]')) {
+      const sc = el('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.dataset.yt = '1';
+      sc.onerror = () => { if (!dead) onFail(); };
+      document.head.appendChild(sc);
+    }
+  }
+  return {
+    async play() {
+      for (let i = 0; i < 30 && !ready && !dead; i++) await wait(150);          // chờ trình phát sẵn sàng
+      if (!ready || dead) return false;
+      try { player.playVideo(); } catch (e) { return false; }
+      for (let i = 0; i < 24 && state !== 1 && !dead; i++) await wait(150);
+      return state === 1;
+    },
+    pause() { try { if (ready) player.pauseVideo(); } catch (e) {} },
+    destroy() { dead = true; try { if (player) player.destroy(); } catch (e) {} box.remove(); }
+  };
+}
+const Music = (() => {
+  let impl = null, cfg = null, wanted = false, userPaused = false, playing = false, busy = false, onState = () => {};
+  const make = c => c.type === 'box' ? BoxPlayer(TUNES[c.v] || TUNES[1]) : c.type === 'url' ? FilePlayer(c.v, fail) : c.type === 'yt' ? TubePlayer(c.v, fail) : null;
+  const set = on => { playing = on; onState(on); };
+  function fail() {                                    // bài riêng không phát được → báo và chuyển sang hộp nhạc
+    if (!cfg || cfg.type === 'box') return;
+    toast('Không phát được bài nhạc này, mình bật tạm hộp nhạc nhé.');
+    if (impl) impl.destroy();
+    cfg = { type: 'box', v: 1 }; impl = make(cfg); busy = false; set(false);
+    kick();
+  }
+  async function kick() {
+    if (!impl || !wanted || userPaused || playing || busy || document.hidden) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;   // chưa có cú chạm nào thì chưa được phát
+    busy = true;
+    const mine = impl, ok = await mine.play();
+    busy = false;
+    if (mine !== impl) return;
+    if (ok && (!wanted || userPaused || document.hidden)) { mine.pause(); return; }
+    set(ok);
+  }
+  const pause = () => { if (impl) impl.pause(); set(false); };
+  ['pointerup', 'click', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, () => kick(), { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) pause(); } else kick(); });
+  return {
+    setup(c, cb) {
+      if (impl) { impl.pause(); impl.destroy(); }
+      cfg = c; impl = make(c); onState = cb || (() => {});
+      wanted = false; userPaused = false; busy = false; playing = false;
+    },
+    start() { wanted = true; userPaused = false; kick(); },
+    stop() { wanted = false; pause(); },
+    toggle() { if (playing) { userPaused = true; pause(); } else { wanted = true; userPaused = false; kick(); } },
+    get playing() { return playing; },
+    get has() { return !!impl; }
+  };
+})();
+function initMusicBtn() {
+  const btn = $('#music-btn');
+  if (P.music.type === 'none') return;
+  let everOn = false;
+  Music.setup(P.music, on => {
+    if (on) everOn = true;
+    btn.classList.toggle('on', on);
+    btn.classList.toggle('nudge', !on && !everOn);          // chưa phát lần nào thì lắc nhẹ gọi chạm
+    btn.setAttribute('aria-pressed', String(on));
+  });
+  btn.hidden = false;
+  btn.classList.add('nudge');
+  btn.addEventListener('click', e => { e.stopPropagation(); Music.toggle(); });
+  Music.start();                                           // sẽ thật sự vang lên ở cú chạm đầu tiên
+}
+
+
+function initCreator(showNote) {
+  $('#creator').hidden = false;
+  $('#creator-note').hidden = !showNote;
+  const fTo = $('#f-to'), fFrom = $('#f-from'), fMsg = $('#f-msg'), fDate = $('#f-date'), rows = $('#f-rows');
+  const t0 = today0();
+  const def = parseDate(CONFIG.date);
+  fDate.min = isoDate(t0);
+  fDate.value = isoDate(def && def >= t0 ? def : t0);
+  if (P.from) fFrom.value = P.from;
+  const pals = $$('#creator .pal');
+  /* nhạc nền: đọc lựa chọn trong form, nghe thử ngay tại chỗ */
+  const fMusic = $('#f-music'), fMurl = $('#f-murl'), listen = $('#f-listen');
+  fMusic.value = DEFAULT_MUSIC;
+  function readMusic() {
+    if (fMusic.value === '0') return { type: 'none' };
+    if (fMusic.value !== 'url') return { type: 'box', v: +fMusic.value };
+    const raw = fMurl.value.trim();
+    const looksOk = /^https?:\/\//i.test(raw) || /\.(mp3|m4a|aac|ogg|oga|wav|webm)(\?.*)?$/i.test(raw);
+    const m = looksOk ? musicFromUrl(raw) : null;
+    return m ? Object.assign(m, { raw }) : null;
+  }
+  const listenLabel = on => { listen.textContent = on ? '■ Dừng nghe thử' : '▶ Nghe thử'; };
+  fMusic.addEventListener('change', () => {
+    $('#f-murl-wrap').hidden = fMusic.value !== 'url';
+    listen.hidden = fMusic.value === '0';
+    Music.stop(); listenLabel(false); Thread.build();
+    if (fMusic.value === 'url') fMurl.focus();
+  });
+  fMurl.addEventListener('input', () => { Music.stop(); listenLabel(false); });
+  listen.addEventListener('click', () => {
+    if (Music.playing) { Music.stop(); listenLabel(false); return; }
+    const m = readMusic();
+    if (!m) { toast('Link nhạc chưa đúng. Dán link file .mp3 hoặc link YouTube nhé.'); fMurl.focus(); return; }
+    Music.setup(m, listenLabel);
+    Music.start();
+    hop(pals[0], 10); hop(pals[1], 12, .12);
+  });
+
+
+  function addRow(r) {
+    if ($$('.prow', rows).length >= MAX_STOPS) { toast(`Tối đa ${MAX_STOPS} chặng thôi nha.`); return; }
+    const row = el('div', 'prow'), ico = el('span', 'pico');
+    const lab = el('input', 'pl'); lab.type = 'text'; lab.maxLength = 40; lab.autocomplete = 'off';
+    lab.placeholder = 'Làm gì nè? (vd: Cà phê)'; lab.setAttribute('aria-label', 'Hoạt động'); lab.value = r ? r.label : '';
+    const del = el('button', 'pdel', '×'); del.type = 'button'; del.setAttribute('aria-label', 'Xoá chặng này');
+    const tm = el('div', 'ptimes');
+    const s = el('input', 'ps'); s.type = 'time'; s.setAttribute('aria-label', 'Giờ bắt đầu');
+    const e = el('input', 'pe'); e.type = 'time'; e.setAttribute('aria-label', 'Giờ kết thúc, không bắt buộc');
+    if (r) { if (r.s != null) s.value = hhmm(r.s); if (r.e != null) e.value = hhmm(r.e); }
+    tm.append('từ', s, 'đến', e);
+    const upd = () => { ico.innerHTML = iconSVG(guessIcon(lab.value)); };   // icon tự đổi theo nội dung
+    lab.addEventListener('input', upd); upd();
+    del.addEventListener('click', () => { row.remove(); Thread.build(); });
+    row.append(ico, lab, del, tm);
+    rows.appendChild(row);
+    Thread.build();
+    return lab;
+  }
+  defaultPlan().forEach(addRow);
+  $('#f-add').addEventListener('click', () => {
+    const last = $$('.prow', rows).pop();
+    const prev = last ? (parseTime($('.pe', last).value) != null ? parseTime($('.pe', last).value) : parseTime($('.ps', last).value)) : null;
+    const lab = addRow({ label: '', s: prev, e: null });
+    if (lab) { lab.focus(); hop(pals[1], 10); }
+  });
+
+  fMsg.addEventListener('input', () => { $('#f-count').textContent = Array.from(fMsg.value).length + '/160'; });
+  [fTo, fFrom, fMsg].forEach(i => i.addEventListener('input', () => { if (Math.random() < .25) hop(pals[1], 8); }));
+
+  $('#form').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const to = cleanText(fTo.value, 40), from = cleanText(fFrom.value, 40), msg = cleanText(fMsg.value, 160);
+    const err = $('#f-err'); err.textContent = '';
+    const fail = (m, focus) => { err.textContent = m; if (focus) focus.focus(); };
+    if (!to) return fail('Bạn quên điền tên người được mời rồi nè.', fTo);
+    if (!from) return fail('Cho người ấy biết ai đang mời nữa chứ.', fFrom);
+    if (!parseDate(fDate.value)) return fail('Chọn ngày hẹn giúp mình nha.', fDate);
+    const items = [];
+    for (const row of $$('.prow', rows)) {
+      const label = cleanText($('.pl', row).value.replace(/[|~]/g, ' '), 40);
+      const s = parseTime($('.ps', row).value), e = parseTime($('.pe', row).value);
+      if (!label && s == null) continue;                                    // dòng trống thì bỏ qua
+      if (!label) return fail('Có một chặng chưa ghi sẽ làm gì nè.', $('.pl', row));
+      if (s == null) return fail(`Chặng “${label}” chưa có giờ bắt đầu.`, $('.ps', row));
+      items.push(hhmm(s).replace(':', '') + (e != null ? '-' + hhmm(e).replace(':', '') : '') + '~' + label);
+    }
+    if (!items.length) return fail('Thêm ít nhất một chặng cho buổi hẹn nhé.', $('#f-add'));
+    const mus = readMusic();
+    if (!mus) return fail('Link nhạc chưa đúng. Dán link file nhạc (.mp3) hoặc link YouTube nhé.', $('#f-murl'));
+    const params = new URLSearchParams();
+    params.set('to', to); params.set('from', from);
+    if (msg) params.set('msg', msg);
+    params.set('d', fDate.value);
+    params.set('p', items.join('|'));
+    if (mus.raw) params.set('mu', mus.raw); else params.set('m', mus.type === 'none' ? '0' : String(mus.v));
+    Music.stop();
+    const url = location.href.split(/[?#]/)[0] + '?' + params.toString();
+    $('#r-to').textContent = to;
+    $('#r-link').value = url;
+    $('#r-open').href = url;
+    $('#result').hidden = false;
+    pals.forEach((p, i) => { mood(p, 'happy'); hop(p, 16, i * .12); });
+    Thread.build();
+    setTimeout(() => $('#result').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }), 60);
+  });
+  $('#r-copy').addEventListener('click', async () => {
+    const ok = await copyText($('#r-link').value);
+    if (!ok) { $('#r-link').focus(); $('#r-link').select(); }
+    toast(ok ? 'Đã sao chép link, gửi đi thôi!' : 'Chưa sao chép được, bạn giữ vào link để chép nhé.');
+  });
+  $('#r-link').addEventListener('focus', e => e.target.select());
+}
+
+/* =====================================================================
+   1. PHONG BÌ
+   ===================================================================== */
+function initEnvelope() {
+  const svg = $('#env'), flap = $('#env-flap'), handle = $('#env-handle'), pull = $('#env-pull'), sg = $('#env-stitches');
+  const stitches = [], N = 7;
+  for (let i = 0; i < N; i++) {
+    const t = 1 - (i + .5) / N;                       // i = 0 là mũi gần đỉnh nắp nhất (bị tháo trước)
+    [[30, 44, 138, 128], [270, 44, 162, 128]].forEach(([x1, y1, x2, y2]) => {
+      const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t, dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+      const nx = -dy / len * 6.500, ny = dx / len * 6.500;
+      const ln = svgEl('line', { x1: x - nx, y1: y - ny, x2: x + nx, y2: y + ny });
+      sg.appendChild(ln); stitches.push(ln);
+    });
+  }
+  const pos = { x: 150, y: 160 }; let opened = false, drag = null;
+  const Y0 = 160, Y1 = 232;
+  function render() {
+    const p = clamp((pos.y - Y0) / (Y1 - Y0), 0, 1);
+    handle.setAttribute('transform', `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})`);
+    pull.setAttribute('d', `M150 134 Q${(150 + (pos.x - 150) * .2).toFixed(1)} ${((134 + pos.y) / 2 + 4).toFixed(1)} ${pos.x.toFixed(1)} ${(pos.y - 12).toFixed(1)}`);
+    const gone = Math.round(p * stitches.length);
+    stitches.forEach((s, i) => { s.style.opacity = i < gone ? 0 : 1; });
+    if (p >= 1 && !opened) open();
+  }
+  render();
+
+  function autoPull() {
+    if (opened) return;
+    gsap.killTweensOf(pos);
+    gsap.to(pos, { x: 150, y: Y1 + 1, duration: 1.1, ease: 'power1.inOut', onUpdate: render });
+  }
+  function open() {
+    opened = true;
+    gsap.killTweensOf(pos);
+    svg.style.touchAction = 'auto'; svg.classList.remove('closed'); $('.env-wrap').classList.add('opened');
+    handle.removeAttribute('tabindex');
+    $('#env-tap').hidden = true;
+    $('#env-hint').textContent = 'Đường may bung rồi…';
+    const pals = $$('#s-envelope .pal');
+    gsap.timeline()
+      .to([handle, pull], { opacity: 0, duration: .25 })
+      .to(flap, { scaleY: 0, duration: .22, ease: 'power2.in', svgOrigin: '150 30' })
+      .call(() => { flap.classList.add('open'); svg.insertBefore(flap, $('#env-letter')); })
+      .to(flap, { scaleY: -.84, duration: .55, ease: 'back.out(2.2)', svgOrigin: '150 30' })
+      .to('#env-letter', { y: -62, duration: .9, ease: 'elastic.out(1,.55)' }, '-=.25')
+      .call(() => {
+        pals.forEach((p, i) => { mood(p, 'happy'); hop(p, 16, i * .14); });
+        $('#env-hint').textContent = 'Mở được rồi! Thư của bạn đây.';
+        handle.style.display = 'none';
+      })
+      .call(() => {
+        unlock('#s-name', '#s-invite', '#s-plan', '#s-answer', '#s-ticket');
+        watchSew();
+        requestAnimationFrame(() => goTo('#s-name'));
+      }, null, '+=.9');
+  }
+  handle.addEventListener('pointerdown', e => {
+    if (opened) return;
+    gsap.killTweensOf(pos);
+    drag = { sx: e.clientX, sy: e.clientY, moved: false };
+    try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', e => {
+    if (!drag || opened) return;
+    if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true;
+    if (!drag.moved) return;
+    const q = svgPoint(svg, e);
+    pos.x = clamp(q.x, 96, 204); pos.y = clamp(q.y, Y0, Y1 + 4);
+    render();
+  });
+  const end = () => {
+    if (!drag) return; const moved = drag.moved; drag = null;
+    if (opened) return;
+    if (!moved) { autoPull(); return; }                 // chạm không kéo = tự tháo
+    gsap.to(pos, { x: 150, y: Y0, duration: .9, ease: 'elastic.out(1,.4)', onUpdate: render });
+  };
+  handle.addEventListener('pointerup', end);
+  handle.addEventListener('pointercancel', end);
+  handle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); autoPull(); } });
+  $('#env-tap').addEventListener('click', autoPull);
+}
+
+/* =====================================================================
+   2. THÊU TÊN BẰNG MŨI CHỮ X
+   ===================================================================== */
+const Stitch = (() => {
+  let started = false, finished = false, lastW = 0;
+  async function run(animate) {
+    const cv = $('#stitch'), text = names.to;
+    const W = Math.max(220, Math.min($('#card').clientWidth - 36, 430));
+    lastW = W;
+    const family = '"Baloo 2", system-ui, sans-serif';
+    try { if (document.fonts && document.fonts.load) await Promise.race([document.fonts.load('800 48px "Baloo 2"', text), wait(1800)]); } catch (e) {}
+    const off = document.createElement('canvas'), o = off.getContext('2d', { willReadFrequently: true });
+    /* tìm cỡ chữ lớn nhất mà tên vẫn gọn trong tối đa 3 dòng */
+    let size = 96, lines = [];
+    for (; size >= 22; size -= 4) {
+      o.font = `800 ${size}px ${family}`;
+      const fits = text.split(/\s+/).every(w => o.measureText(w).width <= W - 12);
+      lines = wrapLines(o, text, W - 12);
+      if (fits && lines.length <= 3) break;
+    }
+    size = Math.max(size, 22);
+    o.font = `800 ${size}px ${family}`;
+    lines = wrapLines(o, text, W - 12);
+    const lh = size * 1.22, padT = size * .34;
+    const H = Math.ceil(padT + lines.length * lh + size * .2);
+    off.width = W; off.height = H;
+    o.font = `800 ${size}px ${family}`; o.textAlign = 'center'; o.textBaseline = 'alphabetic'; o.fillStyle = '#000';
+    lines.forEach((ln, i) => o.fillText(ln, W / 2, padT + size * .86 + i * lh));
+    const data = o.getImageData(0, 0, W, H).data;
+    /* lấy mẫu điểm ảnh theo lưới */
+    let g = Math.max(3.4, size / 11.5), pts = [];
+    for (let guard = 0; guard < 12; guard++) {
+      pts = [];
+      for (let y = g / 2; y < H; y += g) for (let x = g / 2; x < W; x += g) {
+        if (data[(Math.round(y) * W + Math.round(x)) * 4 + 3] > 120) pts.push([x, y]);
+      }
+      if (pts.length <= 1300) break;
+      g *= 1.14;
+    }
+    /* thứ tự khâu: từng dòng chữ, từ trái sang phải, lên xuống kiểu zig-zag */
+    pts.forEach(p => { p[2] = clamp(Math.floor((p[1] - padT * .5) / lh), 0, lines.length - 1); p[3] = Math.round(p[0] / g); });
+    pts.sort((a, b) => a[2] - b[2] || a[3] - b[3] || ((a[3] % 2) ? b[1] - a[1] : a[1] - b[1]));
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.lineCap = 'round'; c.lineWidth = Math.max(1.25, g * .3);
+    const a = g * .4;
+    const drawX = ([x, y]) => {
+      const jx = (Math.random() - .5) * .7, jy = (Math.random() - .5) * .7;
+      c.strokeStyle = '#B8283F'; c.beginPath(); c.moveTo(x - a + jx, y - a + jy); c.lineTo(x + a + jx, y + a + jy); c.stroke();
+      c.strokeStyle = '#D9364F'; c.beginPath(); c.moveTo(x + a + jx, y - a + jy); c.lineTo(x - a + jx, y + a + jy); c.stroke();
+    };
+    Thread.build();
+    if (!animate || RM) { pts.forEach(drawX); finished = true; $('#s-name').classList.add('done'); return; }
+    const dur = clamp(pts.length * 4.2, 1500, 3400);
+    await new Promise(res => {
+      let i = 0, t0 = 0;
+      const frame = t => {
+        if (!t0) t0 = t;
+        const upto = Math.min(pts.length, Math.ceil((t - t0) / dur * pts.length));
+        for (; i < upto; i++) drawX(pts[i]);
+        if (i < pts.length) requestAnimationFrame(frame); else res();
+      };
+      requestAnimationFrame(frame);
+    });
+    finished = true;
+    $('#s-name').classList.add('done');
+  }
+  function start() { if (started) return; started = true; run(true); }
+  let rt;
+  addEventListener('resize', () => {
+    if (!finished) return;
+    clearTimeout(rt);
+    rt = setTimeout(() => { const W = Math.max(220, Math.min($('#card').clientWidth - 36, 430)); if (Math.abs(W - lastW) > 8) run(false); }, 250);
+  });
+  return { start };
+})();
+
+/* =====================================================================
+   3. HAI BẠN LEN RỤT RÈ LẠI GẦN NHAU
+   ===================================================================== */
+function initWalk() {
+  const scene = $('#walk'), a = $('#w-shy'), b = $('#w-clumsy'), path = $('#walk-path');
+  const pos = { a: 0, b: 0, rot: 0 }; let done = false, started = false;
+  const size = () => a.offsetWidth || 72;
+  const draw = () => {
+    const S = size(), ax = pos.a + S * .86, bx = pos.b + S * .14, y = 8 + S * .82;
+    const sag = clamp((bx - ax) * .2, 2, 30);
+    path.setAttribute('d', `M${ax.toFixed(1)} ${y} Q${((ax + bx) / 2).toFixed(1)} ${(y + sag).toFixed(1)} ${bx.toFixed(1)} ${y}`);
+    a.style.transform = `translateX(${pos.a.toFixed(1)}px)`;
+    b.style.transform = `translateX(${pos.b.toFixed(1)}px) rotate(${pos.rot.toFixed(1)}deg)`;
+  };
+  const place = () => {
+    const w = scene.clientWidth, S = size();
+    if (done) { pos.a = w / 2 - S - 2; pos.b = w / 2 + 2; pos.rot = 0; }
+    else if (!started) { pos.a = 0; pos.b = w - S; }
+    draw();
+  };
+  place();
+  addEventListener('resize', place);
+  onceVisible(scene, () => {
+    place(); started = true;
+    const w = scene.clientWidth, S = size(), A1 = w / 2 - S - 2, B0 = w - S, B1 = w / 2 + 2;
+    gsap.timeline({ onUpdate: draw, onComplete: () => { done = true; place(); } })
+      .to(pos, { a: A1 * .3, duration: .5, ease: 'back.out(2)' }, '+=.3')            // nhút nhát bước một bước…
+      .call(() => mood(a, 'shy'))
+      .to(pos, { a: A1 * .16, duration: .4, ease: 'power2.out' }, '+=.4')            // …rồi ngại, lùi lại
+      .to(pos, { b: B0 - (B0 - B1) * .6, rot: -310, duration: .95, ease: 'power2.inOut' }, '+=.25') // hậu đậu lăn tới
+      .call(() => mood(b, 'wow'))
+      .to(pos, { rot: -360, duration: .9, ease: 'elastic.out(1.2,.3)' })             // …lăn quá đà, lảo đảo
+      .call(() => { mood(b, 'neutral'); mood(a, 'wow'); })
+      .to(pos, { a: A1 * .5, duration: .4, ease: 'back.out(2.500)' }, '+=.35')
+      .to(pos, { a: A1 * .78, duration: .4, ease: 'back.out(2.500)' }, '+=.3')
+      .to(pos, { b: B1 + 12, duration: .6, ease: 'back.out(1.8)' }, '+=.15')
+      .to(pos, { a: A1, b: B1, duration: .8, ease: 'elastic.out(1,.5)' }, '+=.35')
+      .call(() => { mood(a, 'happy'); mood(b, 'happy'); hop(a, 10); hop(b, 14, .12); });
+  }, .6);
+}
+function renderInvite() {
+  if (P.msg) { const q = $('#msg'); q.textContent = P.msg; q.hidden = false; }
+  $('#plan-day').textContent = fmtDateY(P.date);
+}
+
+/* =====================================================================
+   4. THẮT NƠ = ĐỒNG Ý  ·  "ĐỂ MÌNH NGHĨ THÊM" = BẠN LEN ĐAN KHĂN CHỜ
+   ===================================================================== */
+function initBow() {
+  const svg = $('#bow'), beads = { l: $('#bead-l'), r: $('#bead-r') };
+  const pull = { l: { v: 0 }, r: { v: 0 } }, lock = { l: false, r: false };
+  const tailL = $('#tail-l'), tailR = $('#tail-r'), loops = $('#bow-loops'), knot = $('#bow-knot');
+  let knitTimer = 0;
+  function render() {
+    const pl = pull.l.v, pr = pull.r.v, p = clamp((pl + pr) / 2, 0, 1.1);
+    const xl = 118 - 74 * pl, xr = 182 + 74 * pr, by = 128;
+    beads.l.setAttribute('transform', `translate(${xl.toFixed(1)} ${by})`);
+    beads.r.setAttribute('transform', `translate(${xr.toFixed(1)} ${by})`);
+    tailL.setAttribute('d', `M150 82 Q${(150 - (150 - xl) * .35).toFixed(1)} ${(88 + 44 * (1 - pl * .5)).toFixed(1)} ${xl.toFixed(1)} ${by - 10}`);
+    tailR.setAttribute('d', `M150 82 Q${(150 + (xr - 150) * .35).toFixed(1)} ${(88 + 44 * (1 - pr * .5)).toFixed(1)} ${xr.toFixed(1)} ${by - 10}`);
+    loops.setAttribute('transform', `translate(150 80) scale(${(.26 + .74 * p).toFixed(3)}) translate(-150 -80)`);
+    loops.style.opacity = (.4 + .6 * Math.min(1, p)).toFixed(2);
+    knot.setAttribute('r', (13 - 6.500 * Math.min(1, p)).toFixed(1));
+    knot.style.fillOpacity = Math.min(1, p).toFixed(2);
+  }
+  render();
+  function settle(side) {
+    if (lock[side]) return;
+    lock[side] = true;
+    beads[side].classList.add('done'); beads[side].removeAttribute('tabindex');
+    hop(side === 'l' ? '#bow-shy' : '#bow-clumsy', 10);
+    if (lock.l && lock.r) tie();
+    else $('#bow-help').textContent = 'Một bên rồi! Kéo nốt đầu chỉ còn lại nào.';
+  }
+  function auto(side) {
+    if (lock[side] || state.tied) return;
+    gsap.killTweensOf(pull[side]);
+    gsap.to(pull[side], { v: 1, duration: .5, ease: 'back.out(2.2)', onUpdate: render, onComplete: () => settle(side) });
+  }
+  function back(side) {
+    gsap.to(pull[side], { v: 0, duration: .8, ease: 'elastic.out(1,.4)', onUpdate: render });
+  }
+  function bind(side) {
+    const b = beads[side]; let d = null;
+    b.addEventListener('pointerdown', e => {
+      if (lock[side] || state.tied) return;
+      gsap.killTweensOf(pull[side]);
+      d = { sx: e.clientX, moved: false };
+      try { b.setPointerCapture(e.pointerId); } catch (_) {}
+      e.preventDefault();
+    });
+    b.addEventListener('pointermove', e => {
+      if (!d || lock[side]) return;
+      if (Math.abs(e.clientX - d.sx) > 6) d.moved = true;
+      if (!d.moved) return;
+      const q = svgPoint(svg, e);
+      pull[side].v = clamp(side === 'l' ? (118 - q.x) / 74 : (q.x - 182) / 74, 0, 1);
+      render();
+      if (pull[side].v >= 1) { d = null; settle(side); }
+    });
+    const end = () => {
+      if (!d) return; const moved = d.moved; d = null;
+      if (lock[side]) return;
+      if (!moved || pull[side].v >= .7) auto(side); else back(side);
+    };
+    b.addEventListener('pointerup', end);
+    b.addEventListener('pointercancel', end);
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); auto(side); } });
+  }
+  bind('l'); bind('r');
+  $('#bow-tap').addEventListener('click', () => { auto('l'); setTimeout(() => auto('r'), 420); });
+
+  function tie() {
+    if (state.tied) return;
+    state.tied = true;
+    clearInterval(knitTimer);
+    gsap.fromTo('#bow-all', { scale: .86 }, { scale: 1, duration: 1, ease: 'elastic.out(1.3,.35)', svgOrigin: '150 80' });
+    ['#bow-shy', '#bow-clumsy'].forEach((p, i) => { mood(p, 'happy'); yarnOf($(p)).dataset.keepBlush = '1'; hop(p, 18, .1 + i * .14); });
+    $('#bow-help').textContent = 'Chắc nịch luôn. Cảm ơn bạn nha!';
+    $('#answer-btns').hidden = true; $('#wait').hidden = true;
+    const yes = $('#yes-msg'); yes.hidden = false; watchSew();
+    $('#stamp').hidden = false; $('#t-send').hidden = false;
+    dropBunting(); Thread.build();
+    setTimeout(() => goTo('#s-ticket'), RM ? 300 : 2600);
+  }
+
+  /* không gây áp lực: bạn len ngồi đan khăn, khăn dài dần theo thời gian */
+  $('#think').addEventListener('click', () => {
+    $('#wait').hidden = false; $('#think').hidden = true;
+    Thread.build();
+    const rows = $('#knit-rows'), colors = ['#D9364F', '#F6D77A', '#FFF6EC', '#D9364F', '#A8BFA0'];
+    let n = 0;
+    const add = () => {
+      if (n >= 12) { clearInterval(knitTimer); return; }
+      rows.appendChild(svgEl('rect', { x: 43, y: 38 + n * 6, width: 34, height: 6.500, rx: 2.500, fill: colors[n % colors.length], stroke: 'rgba(74,52,56,.18)', 'stroke-width': .8 }));
+      n++;
+    };
+    add(); add();
+    if (RM) { for (let i = 0; i < 4; i++) add(); } else knitTimer = setInterval(add, 2600);
+    mood('#knit-pal', 'happy');
+    setTimeout(() => goTo('#wait', 'center'), 60);
+  });
+  $('#think-share').addEventListener('click', async () => {
+    const r = await shareText(`${names.to} nhận được thiệp của ${names.from2} rồi nha. Cho mình thêm chút thời gian suy nghĩ, mình sẽ trả lời sớm thôi!`);
+    if (r === 'copied') toast('Đã sao chép lời nhắn, dán gửi cho người ấy nhé.');
+    else if (r === 'fail') toast('Chưa gửi được, bạn nhắn trực tiếp giúp mình nha.');
+  });
+}
+
+/* =====================================================================
+   LỊCH TRÌNH: đọc từ link, tự chọn hình minh hoạ theo nội dung
+   ===================================================================== */
+const ICONS = {
+  chicken: 'M20 5c4.4 0 7.5 3.3 7.5 7.3 0 4.7-4.6 7.7-9 6.200l-5 5c.9 2.300-1.300 4.300-3.300 3.200-.3 2.300-3.300 2.800-4.300.8-1-2 .4-3.900 2.300-3.700-.8-2.100 1.300-4 3.300-3l5-5c-1.300-4.800 1-10.800 3.500-10.800z',
+  mic: 'M16 4a4 4 0 0 1 4 4v7a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4z M9 15a7 7 0 0 0 14 0 M16 22v5 M11 27h10',
+  home: 'M4 16 16 5l12 11 M8 13v13h16V13 M16 23.500c-3.300-2.300-4.300-4-3-5.300 1-1 2.400-.6 3 .6.600-1.200 2-1.600 3-.6 1.300 1.300.3 3-3 5.300z',
+  cup: 'M7 13h15v6a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6z M22 15h2a3 3 0 0 1 0 6h-2.500 M11 9c0-2 2-2 2-4 M16 9c0-2 2-2 2-4 M5 28h19',
+  film: 'M5 13h22v13H5z M5 13l2-6h20l-2 6 M12 7l-2 6 M18 7l-2 6 M24 7l-2 6 M13 17v5l5-2.500z',
+  wave: 'M3 13c3-4 6-4 9 0s6 4 9 0 5-3 8-1 M3 21c3-4 6-4 9 0s6 4 9 0 5-3 8-1 M20 6a3 3 0 1 0 .1 0',
+  food: 'M5 15h22a11 11 0 0 1-22 0z M12 28h8 M11 11c0-2 2-2 2-4 M17 11c0-2 2-2 2-4',
+  star: 'M16 5l3.300 7 7.700.9-5.700 5.200 1.500 7.600L16 21.900 9.200 25.700l1.500-7.600L5 12.900l7.700-.9z'
+};
+function iconSVG(name) { return `<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="${ICONS[name] || ICONS.star}"/></svg>`; }
+function rowTime(r) { return r.e != null ? `${fmtT(r.s)} – ${fmtT(r.e)}` : fmtT(r.s); }
+function guessIcon(label) {
+  let t = String(label || '').toLowerCase();
+  try { t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+  t = ' ' + t.replace(/đ/g, 'd') + ' ';
+  if (/phim|cinema|cgv|netflix/.test(t)) return 'film';
+  if (/\bhat\b|music|karaoke|nhac|concert/.test(t)) return 'mic';
+  if (/\bga\b|chicken|kfc/.test(t)) return 'chicken';
+  if (/ca phe|cafe|coffee|\btra\b|sinh to|\bnuoc\b/.test(t)) return 'cup';
+  if (/\bbien\b|\bdao\b|di bo|cong vien|\bho\b|picnic|ngam/.test(t)) return 'wave';
+  if (/\bve\b|tam biet/.test(t)) return 'home';
+  if (/\ban\b|\bcom\b|\bpho\b|\bbun\b|\blau\b|nuong|\btoi\b|\btrua\b|\bkem\b|pizza|\bmi\b|banh|\boc\b/.test(t)) return 'food';
+  return 'star';
+}
+function parsePlan(str) {
+  const out = [];
+  String(str || '').split('|').slice(0, MAX_STOPS).forEach(it => {
+    const i = it.indexOf('~'); if (i < 0) return;
+    const tm = /^(\d{2})(\d{2})(?:-(\d{2})(\d{2}))?$/.exec(it.slice(0, i).trim());
+    const label = cleanText(it.slice(i + 1), 40);
+    if (!tm || !label) return;
+    const s = parseTime(tm[1] + ':' + tm[2]); if (s == null) return;
+    const e = tm[3] != null ? parseTime(tm[3] + ':' + tm[4]) : null;
+    out.push({ s, e, label, icon: guessIcon(label) });
+  });
+  return out;
+}
+function defaultPlan() {
+  return CONFIG.plan.map(p => ({ s: parseTime(p.s) || 0, e: parseTime(p.e), label: p.label, icon: guessIcon(p.label) }));
+}
+
+/* ---------- hình minh hoạ từng chặng (SVG tự vẽ, chuyển động bằng CSS) ---------- */
+function miniYarn(x, y, r, kind, cls, look) {
+  const c = kind === 'shy' ? ['#A8BFA0', '#C9DAC2'] : ['#F6D77A', '#FCEDB8'], s = r / 40;
+  return `<g class="${cls}" style="transform-origin:${x}px ${y + r}px"><g transform="translate(${x - 50 * s} ${y - 56 * s}) scale(${s})">
+    <circle cx="50" cy="56" r="40" fill="${c[0]}"/>
+    <path d="M13 43 Q50 15 87 46 M15 73 Q52 46 87 71 M25 27 Q64 52 60 94" fill="none" stroke="${c[1]}" stroke-width="3.600" stroke-linecap="round"/>
+    <ellipse cx="26" cy="68" rx="7" ry="4.500" fill="#F28FA0" opacity=".85"/><ellipse cx="74" cy="68" rx="7" ry="4.500" fill="#F28FA0" opacity=".85"/>
+    <ellipse cx="37" cy="55" rx="7.500" ry="8.500" fill="#fff"/><ellipse cx="63" cy="55" rx="7.500" ry="8.500" fill="#fff"/>
+    <circle cx="${37 + look}" cy="56" r="4" fill="#4A3438"/><circle cx="${63 + look}" cy="56" r="4" fill="#4A3438"/>
+    <path d="M41 66 q9 10 18 0" fill="none" stroke="#4A3438" stroke-width="2.600" stroke-linecap="round"/></g></g>`;
+}
+const S = {
+  x: (x, y, s, c, d) => `<path class="a-twinkle" style="--d:${d}s" d="M${x - s} ${y - s}l${2 * s} ${2 * s}m0 ${-2 * s}l${-2 * s} ${2 * s}" stroke="${c}" stroke-width="2.600" stroke-linecap="round"/>`,
+  steam: (x, y) => [0, 1, 2].map(i => `<path class="a-steam" style="--d:${i * .7}s" d="M${x + (i - 1) * 13} ${y} q-5 -7 0 -13 q5 -6 0 -13" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round"/>`).join(''),
+  ground: c => `<path d="M-5 152H205" stroke="${c || '#fff'}" stroke-width="2.600" stroke-dasharray="7 6" stroke-linecap="round"/>`,
+  floor: c => `<rect x="0" y="152" width="200" height="48" fill="${c}"/>`,
+  pals: () => miniYarn(42, 128, 23, 'shy', 'a-bob', 2) + miniYarn(158, 128, 23, 'clumsy', 'a-bob2', -2),
+  drum: (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 4v14" stroke="#FFF6EC" stroke-width="5" stroke-linecap="round"/><ellipse cx="0" cy="-6" rx="9" ry="12" fill="#D98A3D"/><path d="M-4 -10q4 -4 8 0" stroke="#F3BE7C" fill="none" stroke-width="2.200" stroke-linecap="round"/></g>`,
+  note: (x, y, d) => `<g transform="translate(${x} ${y})"><g class="a-note" style="--d:${d}s"><ellipse rx="5.500" ry="4.500" fill="#D9364F"/><path d="M5 0v-17q7 1 8 9" fill="none" stroke="#D9364F" stroke-width="2.600" stroke-linecap="round"/></g></g>`,
+  wave: (y, c, cls) => `<path class="a-wave ${cls}" d="M-40 ${y}q10 -8 20 0${' t20 0'.repeat(13)}V170H-40z" fill="${c}"/>`
+};
+const SCENES = {
+  chicken: ['#FBEBB4', () => S.floor('#F4D98A') + S.ground() + S.steam(100, 72)
+    + S.drum(86, 100, -22) + S.drum(100, 95, 0) + S.drum(114, 100, 22)
+    + '<path d="M74 104h52l-6 48H80z" fill="#fff"/><path d="M84 104h9l2 48h-8zM107 104h9l-3 48h-8z" fill="#D9364F"/><rect x="70" y="97" width="60" height="10" rx="5" fill="#D9364F"/>'
+    + '<path class="draw" pathLength="1" d="M74 104h52l-6 48H80z" fill="none" stroke="#B8283F" stroke-width="2.400" stroke-linejoin="round"/>'
+    + S.pals() + `<g class="a-wiggle" style="transform-origin:176px 132px">${S.drum(178, 112, 28)}</g>`],
+  mic: ['#FAD9DD', () => '<g class="a-swing"><path d="M100 0V32" stroke="#4A3438" stroke-width="2"/><circle cx="100" cy="46" r="15" fill="#fff" stroke="rgba(74,52,56,.35)" stroke-width="2"/><path d="M86 42h28M86 51h28M94 32v28M106 32v28" stroke="rgba(74,52,56,.22)" stroke-width="1.500"/></g>'
+    + [[30, 42, '#F6D77A'], [168, 36, '#A8BFA0'], [56, 70, '#D9364F'], [148, 72, '#F6D77A'], [22, 94, '#A8BFA0'], [180, 98, '#D9364F']].map((d, i) => `<circle class="a-twinkle" style="--d:${i * .27}s" cx="${d[0]}" cy="${d[1]}" r="5" fill="${d[2]}"/>`).join('')
+    + S.floor('#F4C3CA') + S.ground()
+    + '<path d="M100 152V114M88 152h24" stroke="#4A3438" stroke-width="3.500" stroke-linecap="round"/><rect x="91" y="88" width="18" height="29" rx="9" fill="#4A3438"/><path d="M95 96h10M95 102h10" stroke="#FAD9DD" stroke-width="2"/>'
+    + S.note(72, 96, 0) + S.note(126, 92, .9) + S.note(100, 76, 1.7) + S.pals()],
+  home: ['#5B4347', () => '<circle class="a-twinkle" cx="150" cy="46" r="27" fill="#F6D77A" opacity=".3"/><circle cx="150" cy="46" r="19" fill="#F6D77A"/><circle cx="143" cy="40" r="4" fill="#E6C25A"/><circle cx="157" cy="52" r="3" fill="#E6C25A"/>'
+    + S.x(30, 34, 4, '#FFF6EC', 0) + S.x(72, 22, 3, '#FFF6EC', .5) + S.x(104, 52, 3.5, '#FFF6EC', 1) + S.x(50, 72, 3, '#FFF6EC', .3) + S.x(184, 88, 3, '#FFF6EC', .8)
+    + S.floor('#4A3438') + '<path d="M146 152v-34h40v34z" fill="#F3D9C4"/><rect class="a-twinkle" x="159" y="128" width="14" height="14" rx="2" fill="#F6D77A"/>'
+    + '<path class="draw" pathLength="1" d="M140 120l26-22 26 22" fill="none" stroke="#D9364F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path class="a-road" d="M-5 154H205" stroke="#FFF6EC" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>'
+    + '<path d="M62 142q10 9 20 0" fill="none" stroke="#D9364F" stroke-width="3" stroke-linecap="round"/>'
+    + miniYarn(46, 129, 22, 'shy', 'a-bob', 2) + miniYarn(98, 129, 22, 'clumsy', 'a-bob2', -2)],
+  cup: ['#E4EEDF', () => S.floor('#CFE0C8') + S.ground() + S.steam(100, 76)
+    + '<ellipse cx="100" cy="150" rx="44" ry="6" fill="#fff"/><path d="M70 98h60v20a24 24 0 0 1-24 24H94a24 24 0 0 1-24-24z" fill="#fff"/><ellipse cx="100" cy="100" rx="26" ry="4" fill="#B98B5E"/>'
+    + '<path class="draw" pathLength="1" d="M70 98h60v20a24 24 0 0 1-24 24H94a24 24 0 0 1-24-24z" fill="none" stroke="#B8283F" stroke-width="2.400"/><path d="M130 106h6a9 9 0 0 1 0 18h-7" fill="none" stroke="#B8283F" stroke-width="2.400"/>'
+    + S.pals()],
+  film: ['#F3D9C4', () => S.floor('#E9C6AC') + S.ground()
+    + '<rect x="38" y="28" width="124" height="70" rx="8" fill="#fff"/><rect class="draw" pathLength="1" x="38" y="28" width="124" height="70" rx="8" fill="none" stroke="#4A3438" stroke-width="2.600"/><path class="a-pulse" d="M92 48v30l26-15z" fill="#D9364F"/>'
+    + [[90, 116, 0], [100, 111, .2], [110, 116, .35]].map(p => `<circle class="a-hop" style="--d:${p[2]}s" cx="${p[0]}" cy="${p[1]}" r="6.500" fill="#FCEDB8" stroke="#E6C25A" stroke-width="1.500"/>`).join('')
+    + '<path d="M86 120h28l-4 32H90z" fill="#fff"/><path d="M92 120l2 32M100 120v32M108 120l-2 32" stroke="#D9364F" stroke-width="3"/>'
+    + S.pals()],
+  wave: ['#FBEBB4', () => '<circle class="a-pulse" cx="100" cy="72" r="22" fill="#F2B84B"/>'
+    + S.wave(104, '#A8BFA0', '') + S.wave(118, '#8DAE86', 'rev')
+    + '<rect x="0" y="140" width="200" height="60" fill="#FFF6EC"/>' + S.ground('#E3C9A8') + S.pals()],
+  food: ['#FBEBB4', () => S.floor('#F4D98A') + S.ground() + S.steam(96, 86)
+    + '<path d="M114 108l22-36M122 110l22-34" stroke="#B98B5E" stroke-width="3.500" stroke-linecap="round"/><path d="M62 112h76a38 38 0 0 1-76 0z" fill="#fff"/>'
+    + '<path class="draw" pathLength="1" d="M62 112h76a38 38 0 0 1-76 0z" fill="none" stroke="#B8283F" stroke-width="2.400"/><path d="M62 112h76" stroke="#D9364F" stroke-width="5" stroke-linecap="round"/>'
+    + S.pals()],
+  star: ['#FAD9DD', () => S.floor('#F4C3CA') + S.ground()
+    + '<g class="a-spin"><path class="draw" pathLength="1" d="M100 44l11.800 25 27.200 3.300-20 18.700 5.200 27L100 104.700 75.800 118l5.200-27-20-18.700 27.200-3.300z" fill="#F6D77A" stroke="#D9364F" stroke-width="3" stroke-linejoin="round"/></g>'
+    + S.x(40, 50, 4, '#D9364F', 0) + S.x(162, 44, 4, '#D9364F', .6) + S.x(150, 96, 3, '#D9364F', 1.1) + S.x(48, 96, 3, '#D9364F', .3) + S.pals()]
+};
+const CAPTION = {
+  chicken: 'Gà giòn nóng hổi. Miếng cuối cùng nhường bạn đó.',
+  mic: 'Hát lệch tông cũng không sao, có người vỗ tay sẵn rồi.',
+  home: 'Đi chậm thôi, đường về cũng là một phần của buổi hẹn.',
+  cup: 'Một ly cho bạn, một ly cho mình, chuyện thì kể chung.',
+  film: 'Bắp rang chia đôi, đoạn nào hay thì quay sang nhìn nhau.',
+  wave: 'Gió thổi, sóng vỗ, hai đứa cứ đi thật chậm.',
+  food: 'Ăn ngon trước đã, chuyện gì tính sau.',
+  star: 'Chỉ cần đi cùng nhau là vui rồi.'
+};
+function sceneSVG(icon) {
+  const sc = SCENES[icon] || SCENES.star;
+  return `<svg class="scene" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${sc[0]}"/>${sc[1]()}</svg>`;
+}
+
+/* ---------- hoạ tiết trang trí có parallax nhẹ ---------- */
+const DECOR = {
+  button: c => `<svg viewBox="0 0 40 40"><circle cx="20" cy="21.500" r="17" fill="rgba(74,52,56,.18)"/><circle cx="20" cy="20" r="17" fill="${c}"/><circle cx="20" cy="20" r="11.500" fill="none" stroke="rgba(74,52,56,.2)" stroke-width="1.500"/><g fill="#4A3438"><circle cx="16" cy="16" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="16" cy="24" r="2"/><circle cx="24" cy="24" r="2"/></g><path d="M16 16l8 8m0-8l-8 8" stroke="#D9364F" stroke-width="1.600" stroke-linecap="round"/></svg>`,
+  spool: c => `<svg viewBox="0 0 50 58"><rect x="4" y="2" width="36" height="9" rx="3" fill="#C8935A"/><rect x="4" y="45" width="36" height="9" rx="3" fill="#C8935A"/><rect x="8" y="11" width="28" height="34" fill="${c}"/><path d="M8 18h28M8 25h28M8 32h28M8 39h28" stroke="rgba(0,0,0,.16)" stroke-width="1.600"/><path d="M36 30q11 4 5 14q-4 6 2 11" fill="none" stroke="${c}" stroke-width="2.400" stroke-linecap="round"/></svg>`,
+  scissors: () => '<svg viewBox="0 0 60 60"><path d="M22 40L52 8M38 40L8 8" stroke="#9A97A0" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="31" r="2.500" fill="#4A3438"/><circle cx="17" cy="47" r="8" fill="none" stroke="#D9364F" stroke-width="5"/><circle cx="43" cy="47" r="8" fill="none" stroke="#D9364F" stroke-width="5"/></svg>',
+  flower: c => `<svg viewBox="0 0 44 44">${[0, 1, 2, 3, 4].map(i => { const a = (i * 72 - 90) * Math.PI / 180; return `<circle cx="${(22 + 11 * Math.cos(a)).toFixed(1)}" cy="${(22 + 11 * Math.sin(a)).toFixed(1)}" r="8.500" fill="${c}" stroke="rgba(74,52,56,.12)"/>`; }).join('')}<circle cx="22" cy="22" r="6.500" fill="${c === '#F6D77A' ? '#D9364F' : '#F6D77A'}"/><path d="M19.500 19.500l5 5m0-5l-5 5" stroke="#FFF6EC" stroke-width="1.600" stroke-linecap="round"/></svg>`,
+  leaf: () => '<svg viewBox="0 0 40 40"><path d="M6 34C6 14 18 6 34 6c0 18-10 28-28 28z" fill="#A8BFA0"/><path d="M10 30L30 10" stroke="#FFF6EC" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/></svg>',
+  pin: c => `<svg viewBox="0 0 40 40"><path d="M9 31L28 12" stroke="#9A97A0" stroke-width="2.600" stroke-linecap="round"/><circle cx="30" cy="10" r="6.500" fill="${c}"/><circle cx="28" cy="8" r="1.800" fill="rgba(255,255,255,.75)"/></svg>`,
+  patch: c => `<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="7" fill="${c}"/><path d="M4 17h40M4 31h40M17 4v40M31 4v40" stroke="rgba(255,255,255,.5)" stroke-width="5"/><rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="rgba(74,52,56,.45)" stroke-width="1.600" stroke-dasharray="4 3"/></svg>`
+};
+function addDecor(host, type, color, left, top, size, rot, speed) {
+  if (typeof host === 'string') host = $(host);
+  if (!host) return;
+  const d = el('span', 'decor pop');
+  d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = DECOR[type](color);
+  d.style.cssText = `left:${left}%;top:${top}%;width:${size}px;--rot:${rot}deg;--sw:${3 + size % 4}s`;
+  d.dataset.speed = speed;
+  host.appendChild(d);
+}
+const Decor = (() => {
+  let items = [], raf = 0;
+  function update() {
+    raf = 0; if (RM) return;
+    const mid = scrollY + innerHeight / 2, reach = innerHeight;
+    for (const it of items) {
+      const dy = mid - it.y;
+      if (Math.abs(dy) < reach) it.d.style.setProperty('--py', (dy * it.s).toFixed(1) + 'px');
+    }
+  }
+  function measure() {
+    const sy = scrollY;
+    items = $$('.decor').filter(d => d.offsetParent !== null).map(d => {
+      const r = d.getBoundingClientRect(), py = parseFloat(d.style.getPropertyValue('--py')) || 0;
+      return { d, y: r.top + r.height / 2 + sy - py, s: +d.dataset.speed || 0 };
+    });
+    update();
+  }
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  return { measure };
+})();
+function scatterDecor(creator) {
+  const R = '#D9364F', B = '#F6D77A', G = '#A8BFA0', K = '#FAD9DD';
+  if (creator) {
+    addDecor('#creator', 'spool', R, 82, 2, 40, 12, .06);
+    addDecor('#creator', 'button', B, 4, 3, 34, -12, -.05);
+    addDecor('#creator', 'flower', K, 86, 13, 30, 0, .09);
+    addDecor('#creator', 'leaf', G, 2, 12, 28, -20, .07);
+    return;
+  }
+  [['#s-envelope', 'spool', R, 5, 5, 42, -10, .07], ['#s-envelope', 'button', B, 83, 7, 36, 14, -.06], ['#s-envelope', 'flower', K, 5, 86, 40, 0, .1],
+   ['#s-envelope', 'leaf', G, 84, 88, 34, 30, -.05], ['#s-envelope', 'pin', R, 86, 24, 30, 0, .12],
+   ['#s-name', 'flower', B, 7, 9, 38, 0, .08], ['#s-name', 'button', G, 84, 8, 34, 10, -.07], ['#s-name', 'scissors', R, 78, 84, 50, -14, .06], ['#s-name', 'button', K, 6, 88, 30, -8, .11],
+   ['#s-invite', 'patch', G, 84, 3, 44, 9, .07], ['#s-invite', 'flower', K, 4, 92, 38, 0, -.06], ['#s-invite', 'pin', B, 6, 5, 30, 0, .1],
+   ['.plan-head', 'spool', G, 6, 10, 40, -8, .08], ['.plan-head', 'flower', K, 84, 14, 36, 0, -.07], ['.plan-head', 'button', R, 84, 82, 32, 12, .1],
+   ['#s-answer', 'flower', B, 4, 3, 36, 0, .08], ['#s-answer', 'leaf', G, 86, 5, 32, 40, -.06], ['#s-answer', 'button', K, 84, 92, 32, 0, .09],
+   ['#s-ticket', 'scissors', R, 2, .4, 44, 18, .04], ['#s-ticket', 'spool', B, 85, .4, 36, 8, -.04], ['#s-ticket', 'flower', K, 86, 90, 36, 0, .09], ['#s-ticket', 'leaf', G, 4, 92, 30, -30, .1]
+  ].forEach(a => addDecor(...a));
+}
+
+/* ---------- dựng timeline cho người nhận ---------- */
+function initPlan() {
+  $('#pl-date').textContent = fmtDateY(P.date);
+  const wrap = $('#stops');
+  const deco = [['flower', '#FAD9DD'], ['button', '#F6D77A'], ['leaf', '#A8BFA0'], ['pin', '#D9364F'], ['patch', '#F6D77A'], ['button', '#A8BFA0']];
+  P.plan.forEach((r, i) => {
+    const st = el('article', 'seg stop' + (i % 2 ? ' alt' : ''));
+    const hoop = el('div', 'hoop'); hoop.innerHTML = sceneSVG(r.icon);          // SVG tĩnh của trang
+    st.append(el('p', 'stop-no', 'Chặng ' + (i + 1)), hoop, el('span', 'tag', rowTime(r)), el('h3', 'sew-in', r.label), el('p', 'soft sew-in', CAPTION[r.icon] || CAPTION.star));
+    const a = deco[(i * 2) % deco.length], b = deco[(i * 2 + 1) % deco.length];
+    addDecor(st, a[0], a[1], i % 2 ? 4 : 84, 9, 36, i % 2 ? -12 : 12, .09);
+    addDecor(st, b[0], b[1], i % 2 ? 85 : 4, 84, 32, i % 2 ? 10 : -10, -.07);
+    wrap.appendChild(st);
+  });
+  const enter = st => {
+    st.classList.add('seen');
+    gsap.timeline()
+      .fromTo($('.hoop', st), { scale: .2, rotation: -35, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 1.1, ease: 'elastic.out(1,.55)' })
+      .fromTo($('.tag', st), { rotation: -60, opacity: 0 }, { rotation: -4, opacity: 1, duration: 1, ease: 'elastic.out(1,.35)', transformOrigin: '14px 50%' }, '-=.75')
+      .call(() => st.classList.add('drawn'));
+  };
+  const stops = $$('.stop', wrap);
+  if (!('IntersectionObserver' in window)) stops.forEach(st => { st.classList.add('on'); enter(st); });
+  else {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      en.target.classList.toggle('on', en.isIntersecting);                       // ngoài màn hình thì tạm dừng animation
+      if (en.intersectionRatio >= .3 && !en.target.classList.contains('seen')) enter(en.target);
+    }), { threshold: [0, .3] });
+    stops.forEach(st => io.observe(st));
+  }
+  /* đếm ngược tới giờ hẹn */
+  const tick = () => {
+    const c = $('#pl-count'), t = new Date(P.date.getFullYear(), P.date.getMonth(), P.date.getDate(), 0, P.plan[0].s);
+    const diff = t - Date.now(), mins = Math.floor(diff / 60000);
+    if (mins > 0) {
+      const d = Math.floor(mins / 1440), h = Math.floor(mins % 1440 / 60), m = mins % 60;
+      c.textContent = 'Còn ' + [d ? d + ' ngày' : '', h ? h + ' giờ' : '', (!d && m) ? m + ' phút' : ''].filter(Boolean).join(' ') + ' nữa thôi';
+    } else if (diff > -6 * 3600e3) c.textContent = 'Tới giờ hẹn rồi đó, đi thôi!';
+    else c.hidden = true;
+  };
+  tick(); setInterval(tick, 30000);
+}
+function dropBunting() {
+  const s = $('#bunting'); if (!s || s.childNodes.length) return;
+  s.removeAttribute("hidden");
+  const cols = ['#D9364F', '#F6D77A', '#A8BFA0', '#FAD9DD'];
+  let h = '<path d="M0 6 Q160 46 320 6" fill="none" stroke="#D9364F" stroke-width="2.600" stroke-linecap="round"/>';
+  for (let i = 0; i < 7; i++) {
+    const t = (i + .5) / 7, x = 320 * t, y = 6 + 80 * t * (1 - t);
+    h += `<g class="fl"><path style="--d:${(-i * .3).toFixed(1)}s" d="M${(x - 15).toFixed(1)} ${y.toFixed(1)}h30l-15 30z" fill="${cols[i % 4]}" stroke="rgba(74,52,56,.2)"/></g>`;
+  }
+  s.innerHTML = h;
+  $$('.fl', s).forEach((f, i) => gsap.fromTo(f, { scaleY: 0, rotation: -30 }, { scaleY: 1, rotation: 0, duration: 1, delay: i * .09, ease: 'elastic.out(1,.4)', transformOrigin: '50% 0%' }));
+}
+
+/* =====================================================================
+   7. VÉ HẸN HÒ
+   ===================================================================== */
+function summary() {
+  const rows = P.plan.map(r => ({ time: rowTime(r), label: r.label }));
+  const startM = P.plan[0].s, last = P.plan[P.plan.length - 1];
+  let endM = last.e != null ? last.e : last.s;
+  if (endM < startM) endM += 1440;                 // buổi hẹn kéo qua nửa đêm
+  if (endM < startM + 30) endM = startM + 60;
+  return { date: P.date, rows, extras: [], startM, endM };
+}
+function renderTicket() {
+  if (!$('#t-rows')) return;
+  const S = summary();
+  $('#t-date').textContent = fmtDateY(S.date);
+  const ul = $('#t-rows'); ul.textContent = '';
+  S.rows.forEach(r => ul.append(planRow(r.time, r.label)));
+  $('#t-extra').textContent = S.extras.length ? 'Thêm vào túi: ' + S.extras.join(' · ') : '';
+}
+function replyText() {
+  const S = summary();
+  let s = `${names.to} thắt nơ đồng ý rồi nha! Hẹn ${names.from2} ${fmtDateY(S.date)} lúc ${fmtT(S.startM)}: `;
+  s += S.rows.map(r => `${r.label} (${r.time})`).join(' → ') + '.';
+  if (S.extras.length) s += ` Mình còn muốn thêm: ${S.extras.join(', ')}.`;
+  return s;
+}
+function makeICS() {
+  const S = summary();
+  const at = m => { const d = new Date(S.date.getFullYear(), S.date.getMonth(), S.date.getDate(), 0, m); return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`; };
+  const esc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const enc = new TextEncoder();
+  const fold = line => { let out = '', cur = '', n = 0; for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 73) { out += cur + '\r\n '; cur = ''; n = 1; } cur += ch; n += b; } return out + cur; };
+  const now = new Date();
+  const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+  const desc = S.rows.map(r => `${r.time}: ${r.label}`).join('\n') + (S.extras.length ? `\nThêm: ${S.extras.join(', ')}` : '') + (P.msg ? `\n\n“${P.msg}”` : '');
+  const who = P.from ? `${names.from} & ${names.to}` : names.to;
+  return [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Soi chi do//Thiep hen ho//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@soichido`,
+    `DTSTAMP:${stamp}`, `DTSTART:${at(S.startM)}`, `DTEND:${at(S.endM)}`,
+    `SUMMARY:${esc('Hẹn hò: ' + who)}`, `DESCRIPTION:${esc(desc)}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT1H', `DESCRIPTION:${esc('Sắp tới giờ hẹn rồi!')}`, 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'
+  ].map(fold).join('\r\n') + '\r\n';
+}
+
+/* vẽ vé ra canvas để lưu PNG */
+function drawYarnC(c, cx, cy, r, col, lookX) {
+  c.save();
+  c.fillStyle = 'rgba(74,52,56,.13)'; c.beginPath(); c.ellipse(cx, cy + r * 1.16, r * .7, r * .12, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = col.base; c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fill();
+  c.save(); c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.clip();
+  c.lineCap = 'round';
+  const strand = (x0, y0, qx, qy, x1, y1, color, w, a) => { c.globalAlpha = a; c.strokeStyle = color; c.lineWidth = r * w; c.beginPath(); c.moveTo(cx + x0 * r, cy + y0 * r); c.quadraticCurveTo(cx + qx * r, cy + qy * r, cx + x1 * r, cy + y1 * r); c.stroke(); };
+  strand(-1.05, -.4, 0, -1.15, 1.05, -.3, col.light, .075, 1);
+  strand(-1.1, -.05, 0, -.85, 1.1, .05, col.dark, .05, .5);
+  strand(-1, .55, .05, -.25, 1.05, .5, col.light, .075, .8);
+  strand(-.75, -.85, .35, -.15, .3, 1.05, col.dark, .05, .45);
+  strand(-.25, -1.05, .85, -.25, .7, .9, col.light, .06, .7);
+  c.restore(); c.globalAlpha = 1;
+  [-1, 1].forEach(s => {
+    c.fillStyle = 'rgba(242,143,160,.85)'; c.beginPath(); c.ellipse(cx + s * r * .6, cy + r * .3, r * .17, r * .11, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(cx + s * r * .33, cy - r * .03, r * .19, r * .21, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#4A3438'; c.beginPath(); c.arc(cx + s * r * .33 + lookX * r * .06, cy, r * .1, 0, Math.PI * 2); c.fill();
+  });
+  c.strokeStyle = '#4A3438'; c.lineWidth = r * .06; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(cx - r * .2, cy + r * .27); c.quadraticCurveTo(cx, cy + r * .52, cx + r * .2, cy + r * .27); c.stroke();
+  c.restore();
+}
+function drawBowC(c, x, y, s) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.strokeStyle = '#D9364F'; c.fillStyle = 'rgba(217,54,79,.14)'; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';
+  [-1, 1].forEach(k => {
+    c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(k * 22, -36, k * 68, -30, k * 58, 0); c.bezierCurveTo(k * 68, 30, k * 22, 36, 0, 0); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(0, 2); c.quadraticCurveTo(k * 18, 30, k * 40, 44); c.stroke();
+  });
+  c.fillStyle = '#D9364F'; c.beginPath(); c.arc(0, 0, 8, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+function paintTicket(cv) {
+  const W = 1080, S = summary(), INK = '#4A3438', RED = '#D9364F';
+  const BAL = '"Baloo 2", system-ui, sans-serif', DAN = '"Dancing Script", "Baloo 2", cursive';
+  const layout = (c, H) => {
+    /* nền vải */
+    c.fillStyle = '#FFF6EC'; c.fillRect(0, 0, W, H);
+    c.strokeStyle = 'rgba(74,52,56,.045)'; c.lineWidth = 1.500;
+    for (let y = 0; y < H; y += 7) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    for (let x = 0; x < W; x += 7) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+    const rr = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+    c.save(); c.shadowColor = 'rgba(74,52,56,.28)'; c.shadowBlur = 46; c.shadowOffsetY = 18;
+    c.fillStyle = '#FFFBF5'; rr(54, 54, W - 108, H - 108, 52); c.fill(); c.restore();
+    c.save(); c.strokeStyle = RED; c.lineWidth = 5; c.lineCap = 'round'; c.setLineDash([20, 14]); rr(86, 86, W - 172, H - 172, 34); c.stroke(); c.restore();
+    if (state.tied) {                                 // con dấu "đã nhận lời"
+      c.save(); c.translate(W - 232, H - 420); c.rotate(-.16);
+      c.strokeStyle = RED; c.lineWidth = 5; rr(-118, -36, 236, 72, 14); c.stroke();
+      c.fillStyle = RED; c.textAlign = 'center'; c.font = `800 30px ${BAL}`; c.fillText('ĐÃ NHẬN LỜI', 0, 11);
+      c.restore();
+    }
+
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    let y = 196;
+    c.fillStyle = 'rgba(74,52,56,.68)'; c.font = `800 30px ${BAL}`;
+    try { c.letterSpacing = '7px'; } catch (e) {}
+    c.fillText('VÉ HẸN HÒ · THÊU TAY', W / 2, y);
+    try { c.letterSpacing = '0px'; } catch (e) {}
+
+    /* tên: tự thu nhỏ & xuống dòng nếu dài */
+    const who = `${names.from} & ${names.to}`;
+    let size = 104, lines = [];
+    for (; size >= 56; size -= 8) { c.font = `700 ${size}px ${DAN}`; lines = wrapLines(c, who, 820); if (lines.length <= 2) break; }
+    size = Math.max(size, 56); c.font = `700 ${size}px ${DAN}`; lines = wrapLines(c, who, 820);
+    c.fillStyle = RED; y += 40;
+    lines.forEach(ln => { y += size * 1.12; c.fillText(ln, W / 2, y); });
+
+    y += 92; drawBowC(c, W / 2, y - 22, 1.15);
+    y += 96; c.fillStyle = INK; c.font = `800 52px ${BAL}`; c.fillText(fmtDateY(S.date), W / 2, y);
+    y += 34;
+    c.save(); c.strokeStyle = 'rgba(74,52,56,.25)'; c.lineWidth = 3; c.setLineDash([12, 12]); c.lineCap = 'round'; c.beginPath(); c.moveTo(170, y); c.lineTo(W - 170, y); c.stroke(); c.restore();
+    y += 22;
+    S.rows.forEach(r => {
+      y += 70;
+      c.textAlign = 'right'; c.fillStyle = RED; c.font = `800 38px ${BAL}`; c.fillText(r.time, 452, y);
+      c.textAlign = 'left'; c.fillStyle = INK; c.font = `700 44px ${BAL}`;
+      const ls = wrapLines(c, r.label, 430);
+      ls.forEach((ln, i) => { if (i) y += 54; c.fillText(ln, 486, y); });
+    });
+    c.textAlign = 'center';
+    if (S.extras.length) {
+      y += 40; c.fillStyle = 'rgba(74,52,56,.82)'; c.font = `600 34px ${BAL}`;
+      wrapLines(c, 'Thêm vào túi: ' + S.extras.join(' · '), 800).forEach(ln => { y += 46; c.fillText(ln, W / 2, y); });
+    }
+    if (P.msg) {
+      y += 44; c.fillStyle = '#B8283F'; c.font = `700 46px ${DAN}`;
+      wrapLines(c, `“${P.msg}”`, 780).slice(0, 5).forEach(ln => { y += 56; c.fillText(ln, W / 2, y); });
+    }
+    /* hai bạn len nối nhau bằng sợi chỉ ở chân vé */
+    const by = H - 268;
+    c.strokeStyle = RED; c.lineWidth = 5; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(W / 2 - 96, by + 46); c.quadraticCurveTo(W / 2, by + 84, W / 2 + 96, by + 46); c.stroke();
+    drawYarnC(c, W / 2 - 150, by, 76, { base: '#A8BFA0', dark: '#86A07D', light: '#C9DAC2' }, 1);
+    drawYarnC(c, W / 2 + 150, by, 76, { base: '#F6D77A', dark: '#DDB549', light: '#FCEDB8' }, -1);
+    c.fillStyle = 'rgba(74,52,56,.5)'; c.font = `600 27px ${BAL}`; c.fillText('khâu tay bằng sợi chỉ đỏ', W / 2, H - 118);
+    return y;
+  };
+  const probe = document.createElement('canvas'); probe.width = W; probe.height = 1350;
+  const bottom = layout(probe.getContext('2d'), 1350);
+  const H = Math.max(1350, Math.ceil(bottom + 430));
+  cv.width = W; cv.height = H;
+  layout(cv.getContext('2d'), H);
+}
+function initTicket() {
+  onceVisible($('#ticket'), () => {
+    gsap.fromTo('#ticket', { scaleY: .2, rotation: -3 }, { scaleY: 1, rotation: 0, duration: 1.1, ease: 'elastic.out(1,.5)', transformOrigin: '50% 0%' });
+    $$('#ticket .pal').forEach((p, i) => { mood(p, 'happy'); hop(p, 10, .7 + i * .15); });
+  }, .2);
+  $('#t-send').addEventListener('click', async () => {
+    const r = await shareText(replyText());
+    if (r === 'copied') toast(`Đã sao chép câu trả lời, dán gửi cho ${names.from2} nhé!`);
+    else if (r === 'fail') toast('Chưa gửi được, bạn chụp màn hình vé gửi giúp mình nha.');
+  });
+  $('#t-png').addEventListener('click', async () => {
+    const btn = $('#t-png'); btn.disabled = true;
+    try {
+      const sample = `${names.from} ${names.to} ${P.msg}`;
+      if (document.fonts && document.fonts.load) await Promise.race([Promise.all([document.fonts.load('700 60px "Dancing Script"', sample), document.fonts.load('800 40px "Baloo 2"', sample), document.fonts.load('700 40px "Baloo 2"', sample), document.fonts.load('600 40px "Baloo 2"', sample)]), wait(2500)]);
+      const cv = document.createElement('canvas');
+      paintTicket(cv);
+      const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+      if (!blob) throw new Error('no blob');
+      download(blob, 've-hen-ho.png');
+      toast('Đã lưu vé vào máy.');
+    } catch (e) { toast('Chưa lưu được ảnh, bạn chụp màn hình giúp mình nha.'); }
+    btn.disabled = false;
+  });
+  $('#t-ics').addEventListener('click', () => {
+    download(new Blob([makeICS()], { type: 'text/calendar;charset=utf-8' }), 'hen-ho.ics');
+    toast('Đã tạo file lịch, mở ra để thêm vào lịch của bạn.');
+  });
+}
+
+/* =====================================================================
+   KHỞI ĐỘNG
+   ===================================================================== */
+function init() {
+  initYarns();
+  if (!P.to) {                                   // không có ?to= (hoặc để trống) → chế độ người mời
+    initCreator(qs.has('to') || qs.has('from'));
+    scatterDecor(true);
+  } else {
+    document.title = `Gửi ${names.to} — một tấm thiệp khâu tay`;
+    $$('[data-name]').forEach(e => { e.textContent = names[e.dataset.name] || ''; });
+    $('#s-envelope').hidden = false;
+    renderInvite();
+    initEnvelope();
+    initWalk();
+    initBow();
+    initPlan();
+    scatterDecor(false);
+    initTicket();
+    initMusicBtn();
+    renderTicket();
+    onceVisible($('#stitch'), Stitch.start, .15);
+  }
+  watchSew();
+  Thread.build();
+}
+init();
+})();
+</script>
+</body>
+</html>
